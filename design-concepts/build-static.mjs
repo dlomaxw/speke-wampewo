@@ -79,10 +79,19 @@ for (const page of PAGES) {
   html = html.split('assets/hero.mp4').join('/media/video/wampewo-hero-720.mp4');
   html = html.split('assets/hero-poster.jpg').join('/media/video/wampewo-hero-poster.jpg');
 
+  // Absolute paths, not relative.
+  //
+  // Vercel serves index.html at /concepts, with no trailing slash, so a
+  // relative "assets/x.jpg" resolves against /  and 404s. Rooting every path
+  // at /concepts/ makes it correct whichever URL shape the host serves.
+  html = html.split('src="assets/').join('src="/concepts/assets/');
+  html = html.split("src='assets/").join("src='/concepts/assets/");
+  html = html.split('href="assets/').join('href="/concepts/assets/');
+
   // The chooser's buttons should move between these pages, not to the
   // private artifacts.
-  html = html.split('https://claude.ai/artifact/2DFbLq4pw84X37NPMTRCEu').join('./design-a.html');
-  html = html.split('https://claude.ai/artifact/AuJWdMB1yYNP5kgukxrR5g').join('./design-b.html');
+  html = html.split('https://claude.ai/artifact/2DFbLq4pw84X37NPMTRCEu').join('/concepts/design-a.html');
+  html = html.split('https://claude.ai/artifact/AuJWdMB1yYNP5kgukxrR5g').join('/concepts/design-b.html');
 
   writeFileSync(join(OUT, page.out), wrap(html, `${title} — Speke Apartments Wampewo`));
   console.log(`  public/concepts/${page.out}  (${title})`);
