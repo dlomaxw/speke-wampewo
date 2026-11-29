@@ -10,6 +10,16 @@ import HeroVideo from '@/components/HeroVideo';
 import { SLIDER_CARD, SLIDER_CARD_2, SLIDER_CARD_4 } from '@/lib/slider';
 import OffersShowcase from '@/components/OffersShowcase';
 
+/**
+ * Rendered per request.
+ *
+ * The homepage's content — apartments, rates, descriptions — is editable by
+ * staff in the dashboard, so a build-time snapshot would mean every content
+ * change needed a redeploy. It also keeps `next build` from needing a database
+ * connection, which a deploy may not have.
+ */
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage() {
   // Apartments, their rates and their feature chips all come from the
   // database via getApartments(), which applies the verification gate. They

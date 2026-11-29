@@ -1,18 +1,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getApartment, getApartmentSlugs } from '@/lib/site-data';
+import { getApartment } from '@/lib/site-data';
 import BookingPriceCalculator from '@/components/BookingPriceCalculator';
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
+/**
+ * Rendered per request, so rates and availability are never served from a
+ * build-time snapshot.
+ *
+ * Deliberately no generateStaticParams: it would make `next build` open the
+ * database, which fails on any deploy where DATABASE_URL is not present at
+ * build time, and buys nothing for a page that is dynamic anyway.
+ */
 export const dynamic = 'force-dynamic';
-
-export async function generateStaticParams() {
-  return (await getApartmentSlugs()).map((slug) => ({ slug }));
-}
 
 export default async function ApartmentPage({ params }: Props) {
   const { slug } = await params;
