@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wampewo Avenue — Speke Apartments Wampewo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Homepage design concept for Speke Apartments Wampewo. For review; not published.">
+<style>
+  :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; font: 14px system-ui, sans-serif; background: #fafaf9; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a property register. The seven categories as a schedule of bedrooms,
+   occupancy and rate on the left, photography as the stage on the right.
+   Data-forward, because long-stay and corporate buyers read schedules.
+   Palette sampled from the property's own logo: bronze #3a2019, gold #b48a41,
+   amber #a86717. */
+:root {
+  --ink: #2a1a14;
+  --ink-soft: #6d5a4e;
+  --paper: #f6f3ed;
+  --paper-raised: #ffffff;
+  --rule: #ddd4c6;
+  --gold: #8f6a2a;          /* brand gold, darkened to hold contrast on paper */
+  --gold-bright: #b48a41;
+  --bronze: #3a2019;
+  --wash: #f0e8d9;
+
+  --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --measure: 62ch;
+  /* Full width: the page uses the whole screen, the gutter grows with it. */
+  --gl: max(clamp(20px, 3.6vw, 72px), env(safe-area-inset-left, 0px));
+  --gr: max(clamp(20px, 3.6vw, 72px), env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #efe7da;
+    --ink-soft: #a99784;
+    --paper: #171009;
+    --paper-raised: #1f1710;
+    --rule: #39291c;
+    --gold: #c9a159;
+    --gold-bright: #dcb972;
+    --bronze: #0f0a06;
+    --wash: #241a10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #efe7da;
+  --ink-soft: #a99784;
+  --paper: #171009;
+  --paper-raised: #1f1710;
+  --rule: #39291c;
+  --gold: #c9a159;
+  --gold-bright: #dcb972;
+  --bronze: #0f0a06;
+  --wash: #241a10;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper);
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+/* height:auto is load-bearing. Without it the HTML height attribute applies as
+   a presentational hint, which beats aspect-ratio and stretches every image. */
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap { max-width: none; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+/* Runs edge to edge; its own caption keeps the gutter. */
+.bleed { padding-left: 0; padding-right: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ── Concept bar ──────────────────────────────────────────────────────── */
+/* ── Masthead ─────────────────────────────────────────────────────────── */
+.masthead { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.masthead-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 44px; width: auto; }
+.brand .light-only { display: block; }
+.brand .dark-only { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand .light-only { display: none; }
+  :root:not([data-theme="light"]) .brand .dark-only { display: block; }
+}
+:root[data-theme="dark"] .brand .light-only { display: none; }
+:root[data-theme="dark"] .brand .dark-only { display: block; }
+.nav { display: flex; gap: 22px; font-size: 13.5px; }
+.nav a { text-decoration: none; padding-block: 4px; border-bottom: 1px solid transparent; }
+.nav a:hover { border-bottom-color: var(--gold); }
+@media (max-width: 900px) { .nav { display: none; } }
+.call { font-size: 13px; font-weight: 500; white-space: nowrap; border: 1px solid var(--ink); padding: 8px 14px; text-decoration: none; }
+.call:hover { background: var(--ink); color: var(--paper); }
+
+/* ── Opener ───────────────────────────────────────────────────────────── */
+.opener { padding-block: clamp(36px, 6vw, 68px) clamp(24px, 3.5vw, 38px); }
+.opener-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: end; }
+@media (max-width: 900px) { .opener-grid { grid-template-columns: 1fr; align-items: start; } }
+.opener h1 { font-size: clamp(31px, 4.4vw, 52px); line-height: 1.08; }
+.opener h1 em { font-style: italic; color: var(--gold); }
+.lede { margin-top: 18px; max-width: var(--measure); color: var(--ink-soft); font-size: 17px; }
+.address-block { font-size: 14px; line-height: 1.75; margin: 0; }
+.address-block dt { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.address-block dd { margin: 2px 0 14px; }
+.address-block code { font-family: var(--body); font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; }
+
+/* ── Film band ────────────────────────────────────────────────────────── */
+/* Opens the page, edge to edge. The masthead above already draws a rule, so
+   this takes a bottom border only. */
+.film { margin: 0; width: 100%; border-bottom: 1px solid var(--rule); background: var(--bronze); position: relative; }
+/* Height is set directly rather than with aspect-ratio: pairing aspect-ratio
+   with max-height makes the browser shrink the WIDTH to keep the ratio, which
+   pulls the film in from the edges. 56.25vw is 16:9 of the viewport. */
+.film-stage { position: relative; width: 100%; height: min(56.25vw, 72vh); min-height: 220px; overflow: hidden; }
+.film-stage video, .film-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-play {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  background: rgba(15, 10, 6, 0.3); border: 0; cursor: pointer; color: #fff; font: inherit;
+}
+.film-play[data-show="true"] { display: flex; }
+.film-play span {
+  display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500;
+  background: rgba(15, 10, 6, 0.72); padding: 11px 18px; border: 1px solid rgba(255,255,255,0.3);
+}
+.film-caption {
+  display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between;
+  padding-block: 11px; padding-left: var(--gl); padding-right: var(--gr);
+  border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--ink-soft); background: var(--paper-raised);
+}
+
+/* ── Enquiry ──────────────────────────────────────────────────────────── */
+.enquiry { background: var(--bronze); color: #f3ece1; }
+.enquiry-in { padding-block: 26px; }
+.enquiry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-bottom: 16px; }
+.enquiry-head h2 { font-size: 23px; color: #f3ece1; }
+.enquiry-note { font-size: 12.5px; color: #bcab96; }
+.search { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: end; }
+@media (max-width: 860px) { .search { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 470px) { .search { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 10.5px; letter-spacing: 0.13em; text-transform: uppercase; color: #bcab96; }
+.field input, .field select {
+  font: inherit; font-size: 15px; width: 100%; background: transparent; color: #f3ece1;
+  border: 0; border-bottom: 1px solid #6b5445; padding: 7px 2px; color-scheme: dark;
+}
+.field input:focus, .field select:focus { outline: none; border-bottom-color: var(--gold-bright); }
+.search button { font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--gold-bright); color: #231405; border: 0; padding: 12px 22px; white-space: nowrap; }
+.search button:hover { filter: brightness(1.08); }
+@media (max-width: 860px) { .search button { grid-column: 1 / -1; } }
+.enquiry-result { margin-top: 14px; font-size: 13.5px; color: #d8cdbd; border-left: 2px solid var(--gold-bright); padding-left: 12px; }
+
+/* ── Register ─────────────────────────────────────────────────────────── */
+.register { padding-block: clamp(44px, 6vw, 80px); }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.section-head h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.register-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(26px, 4vw, 52px); margin-top: 26px; align-items: start; }
+@media (max-width: 940px) { .register-grid { grid-template-columns: 1fr; } }
+
+.schedule-key { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; padding: 0 4px 8px; }
+.schedule-key span { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.schedule-key span:not(:first-child) { text-align: right; }
+.schedule { border-top: 1px solid var(--rule); }
+.row {
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px 14px; align-items: center;
+  width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule);
+  font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 13px 4px;
+  transition: background 140ms ease, padding-left 140ms ease;
+}
+.row:hover, .row[aria-current="true"] { background: var(--wash); padding-left: 9px; }
+.row[aria-current="true"] .row-name { color: var(--gold); }
+.row-name { font-family: var(--display); font-size: 19px; line-height: 1.2; min-width: 0; }
+.row-fig { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; }
+.row-rate { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.schedule-note { margin-top: 14px; font-size: 12.5px; color: var(--ink-soft); max-width: 44ch; }
+
+.stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); }
+@media (max-width: 940px) { .stage { position: static; } }
+.stage-img { border: 1px solid var(--rule); background: var(--paper-raised); margin: 0; }
+.stage-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.stage-body { padding: 18px; border: 1px solid var(--rule); border-top: 0; background: var(--paper-raised); }
+.stage-body h3 { font-size: 25px; }
+.stage-body > p { margin-top: 10px; font-size: 14.5px; color: var(--ink-soft); }
+.spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 14px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); }
+.spec dt { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.spec dd { margin: 3px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.stage-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { font: inherit; font-size: 13.5px; font-weight: 500; text-decoration: none; cursor: pointer; padding: 10px 16px; border: 1px solid var(--ink); background: transparent; color: var(--ink); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+.flag { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; letter-spacing: 0.04em; color: var(--gold); background: var(--wash); border: 1px solid var(--rule); padding: 3px 7px; white-space: nowrap; }
+.flag::before { content: ""; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex: none; }
+
+/* ── Terms ────────────────────────────────────────────────────────────── */
+.terms { background: var(--paper-raised); border-block: 1px solid var(--rule); }
+.terms-in { padding-block: clamp(40px, 5.5vw, 70px); }
+.terms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: 26px; }
+@media (max-width: 880px) { .terms-grid { grid-template-columns: 1fr; } }
+.term h3 { font-size: 21px; }
+.term > p { margin-top: 9px; font-size: 14.5px; color: var(--ink-soft); }
+.term-num { font-family: var(--display); font-size: 13px; color: var(--gold); display: block; margin-bottom: 7px; }
+.term ul { margin: 12px 0 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.term li { font-size: 13.5px; padding-left: 14px; position: relative; }
+.term li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+
+/* ── Facilities ───────────────────────────────────────────────────────── */
+.facilities { padding-block: clamp(44px, 6vw, 80px); }
+.fac-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 26px; background: var(--rule); border: 1px solid var(--rule); }
+@media (max-width: 900px) { .fac-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 450px) { .fac-grid { grid-template-columns: 1fr; } }
+.fac { background: var(--paper); }
+.fac img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.fac-body { padding: 14px; }
+.fac-body h3 { font-size: 17px; }
+.fac-body p { margin-top: 6px; font-size: 12.5px; color: var(--ink-soft); }
+.amenities { margin-top: clamp(34px, 4.5vw, 54px); }
+.amenity-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.amenity-list li { font-size: 13px; border: 1px solid var(--rule); padding: 6px 11px; background: var(--paper-raised); }
+
+/* ── Position ─────────────────────────────────────────────────────────── */
+.position { background: var(--bronze); color: #f3ece1; }
+.position-in { padding-block: clamp(42px, 5.5vw, 72px); }
+.position h2 { color: #f3ece1; }
+.position .section-head { border-bottom-color: #5c4536; }
+.position .eyebrow { color: #bcab96; }
+.position-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 4vw, 54px); margin-top: 26px; }
+@media (max-width: 880px) { .position-grid { grid-template-columns: 1fr; } }
+.distances { border-top: 1px solid #5c4536; }
+.distance { display: flex; justify-content: space-between; gap: 18px; padding: 13px 2px; border-bottom: 1px solid #5c4536; }
+.distance-label { font-size: 14.5px; }
+.distance-detail { font-size: 12.5px; color: #bcab96; margin-top: 3px; max-width: 46ch; }
+.distance-fig { font-family: var(--display); font-size: 25px; color: var(--gold-bright); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.position-img { border: 1px solid #5c4536; margin: 0; }
+.position-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.position-note { margin-top: 12px; font-size: 12.5px; color: #bcab96; }
+
+/* ── Departments ──────────────────────────────────────────────────────── */
+.departments { padding-block: clamp(44px, 6vw, 80px); }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 26px; background: var(--rule); border: 1px solid var(--rule); }
+@media (max-width: 880px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept { background: var(--paper-raised); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.dept h3 { font-size: 20px; }
+.dept > p { font-size: 13px; color: var(--ink-soft); }
+.dept-contact { display: grid; gap: 7px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); }
+.contact-line { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.contact-line code { font-family: var(--body); font-size: 14px; font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; word-break: break-all; }
+.copy { font: inherit; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--ink-soft); border: 1px solid var(--rule); padding: 3px 7px; }
+.copy:hover { color: var(--gold); border-color: var(--gold); }
+.wa { font-size: 12.5px; text-decoration: none; color: var(--gold); border-bottom: 1px solid currentColor; align-self: flex-start; }
+
+/* ── FAQ ──────────────────────────────────────────────────────────────── */
+.faq { background: var(--paper-raised); border-block: 1px solid var(--rule); }
+.faq-in { padding-block: clamp(40px, 5.5vw, 70px); }
+.faq-list { margin-top: 22px; border-top: 1px solid var(--rule); }
+details { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; padding: 15px 2px; font-size: 16px; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--display); font-size: 21px; color: var(--gold); flex: none; }
+details[open] summary::after { content: "–"; }
+details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-width: var(--measure); }
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+.foot { padding-block: clamp(34px, 4.5vw, 56px) 30px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(22px, 3vw, 44px); }
+@media (max-width: 780px) { .foot-grid { grid-template-columns: 1fr; } }
+.foot h4 { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 11px; font-weight: 600; }
+.foot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--gold); }
+.foot-note { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+
+/* ── Icons ────────────────────────────────────────────────────────────── */
+.ic { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; }
+.amenity-list li { display: inline-flex; align-items: center; gap: 8px; }
+.amenity-list .ic { color: var(--gold); }
+.fac-body h3 { display: flex; align-items: center; gap: 8px; }
+.fac-body h3 .ic { color: var(--gold); width: 1em; height: 1em; }
+.dept h3 { display: flex; align-items: center; gap: 9px; }
+.dept h3 .ic { color: var(--gold); width: .9em; height: .9em; }
+.contact-line > .ic { color: var(--ink-soft); width: 1em; height: 1em; }
+.wa { display: inline-flex; align-items: center; gap: 7px; }
+.film-play span .ic { width: 1.1em; height: 1.1em; }
+.distance-label { display: flex; align-items: center; gap: 8px; }
+.distance-label .ic { color: var(--gold); width: .95em; height: .95em; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<!--ICONS:START-->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-security" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19 6v5.1c0 4.2-2.8 7.6-7 8.9-4.2-1.3-7-4.7-7-8.9V6l7-2.8Z"/> <path d="m9.2 12 2 2 3.6-3.8"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.75" y="4.75" width="16.5" height="14.5" rx="2"/> <path d="M3.75 9.25h16.5"/> <circle cx="8.5" cy="13.5" r="1.9"/> <circle cx="15.5" cy="13.5" r="1.9"/> <path d="M7 7h2M14 7h3"/></symbol>
+  <symbol id="i-fridge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.75" width="12" height="18.5" rx="2"/> <path d="M6 10h12"/> <path d="M9.25 6.25v2"/> <path d="M9.25 12.75v2.5"/></symbol>
+  <symbol id="i-shower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2.5"/> <path d="M7.25 9.25h9.5L15.5 5.5h-7L7.25 9.25Z"/> <path d="M9.5 12.5v1.75M12 12.5v2.75M14.5 12.5v1.75"/> <path d="M10.75 17.5v1.75M13.25 17.5v1.75"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.2a11 11 0 0 1 15 0"/> <path d="M7.5 13.4a6.8 6.8 0 0 1 9 0"/> <path d="M10.3 16.6a2.7 2.7 0 0 1 3.4 0"/> <circle cx="12" cy="19.4" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11.5" rx="2"/> <path d="M8.5 21.5h7"/> <path d="M12 18v3.5"/> <path d="M15.5 4.2a4.5 4.5 0 0 1 3.2 1.3"/> <path d="M15.5 2a6.8 6.8 0 0 1 5 2.1"/></symbol>
+  <symbol id="i-malls" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1.1 12.2a1 1 0 0 1-1 .9H7.6a1 1 0 0 1-1-.9L5.5 8Z"/> <path d="M9 8V6a3 3 0 0 1 6 0v2"/> <path d="M9 11.5v1M15 11.5v1"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15.5V6.8a2.1 2.1 0 0 1 4.2 0"/> <path d="M13.8 15.5V6.8a2.1 2.1 0 0 1 4.2 0"/> <path d="M7.5 10.5h4.2M13.8 10.5h4.2"/> <path d="M2.75 19c1.5 0 1.5 1.3 3.1 1.3S8.9 19 10.4 19s1.5 1.3 3.1 1.3S15.1 19 16.6 19s1.6 1.3 3.1 1.3"/></symbol>
+  <symbol id="i-elevator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.75" y="2.75" width="14.5" height="18.5" rx="2"/> <path d="M12 2.75v18.5"/> <path d="m7.4 10.6 1.6-2 1.6 2"/> <path d="m13.4 13.4 1.6 2 1.6-2"/></symbol>
+  <symbol id="i-parking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="3.5"/> <path d="M9.9 17.2V7.8h3.3a2.75 2.75 0 0 1 0 5.5H9.9"/></symbol>
+  <symbol id="i-aircon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="7.5" rx="2"/> <path d="M6.25 8.5h11.5"/> <path d="M7.5 15.5c0 1.5 1.2 1.5 1.2 3"/> <path d="M12 15.5c0 1.5 1.2 1.5 1.2 3"/> <path d="M16.5 15.5c0 1.5 1.2 1.5 1.2 3"/></symbol>
+  <symbol id="i-room-service" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5a8.5 8.5 0 0 1 17 0Z"/> <path d="M2 17.5h20"/> <path d="M12 9V7.4"/> <circle cx="12" cy="6.2" r="1.1"/></symbol>
+  <symbol id="i-cctv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.6 7.4 12.4-3.3 1.4 5.2L5 12.6 3.6 7.4Z"/> <path d="m17.4 9.3 3.1-.8"/> <path d="M7.6 12v2.6a3 3 0 0 0 3 3h1.6"/> <path d="M12.2 15.4v4.2"/> <path d="M9.8 19.9h4.8"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="7" width="15.5" height="10" rx="2"/> <path d="M18.25 10.5h2.5v3h-2.5"/> <path d="M10.9 9.2 8.6 13h2.8l-1 2.8 3.5-4.4h-2.6l.6-2.2Z"/></symbol>
+  <symbol id="i-dining" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v6.2a2.1 2.1 0 0 0 4.2 0V3"/> <path d="M9.1 11.3V21"/> <path d="M16.6 3c1.9 2 1.9 6 0 8.1V21"/></symbol>
+  <symbol id="i-balcony" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.2a3.1 3.1 0 0 1 6 0"/> <path d="M3.5 11.2h17"/> <path d="M4.6 11.2V20M19.4 11.2V20"/> <path d="M3.5 20h17"/> <path d="M9.3 11.2V20M14.7 11.2V20"/></symbol>
+  <symbol id="i-gym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5v5M21 9.5v5"/> <path d="M6.5 6.8v10.4M17.5 6.8v10.4"/> <path d="M6.5 12h11"/></symbol>
+  <symbol id="i-spa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c0-5.2 3.1-8.4 7.3-9.3-.9 5.2-3.1 8.4-7.3 9.3Z"/> <path d="M12 20.5c0-5.2-3.1-8.4-7.3-9.3.9 5.2 3.1 8.4 7.3 9.3Z"/> <path d="M12 20.5c-1.8-3.6-1.8-8.3 0-12.5 1.8 4.2 1.8 8.9 0 12.5Z"/></symbol>
+  <symbol id="i-hammam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 2.5c0 2-1.5 2-1.5 3.9s1.5 1.9 1.5 3.8"/> <path d="M14.8 2.5c0 2-1.5 2-1.5 3.9s1.5 1.9 1.5 3.8"/> <path d="M3.5 13.5h17a8.5 8.5 0 0 1-8.5 8 8.5 8.5 0 0 1-8.5-8Z"/></symbol>
+  <symbol id="i-restaurant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.1 0-7.5 2.4-7.5 5.4h15c0-3-3.4-5.4-7.5-5.4Z"/> <path d="M4.5 8.9v2.3a7.5 7.5 0 0 0 15 0V8.9"/> <path d="M12 18.7v2.8"/> <path d="M8.8 21.5h6.4"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-6.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V19"/> <path d="M3 15.5h18"/> <path d="M7.5 10.5V8.2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2.3"/> <path d="M3 19v1.8M21 19v1.8"/></symbol>
+  <symbol id="i-guests" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/> <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/> <path d="M16.2 5.2a3.1 3.1 0 0 1 0 5.9"/> <path d="M17.4 14.6a5.5 5.5 0 0 1 3.1 4.9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/> <circle cx="12" cy="10.2" r="2.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.75"/> <path d="M12 6.8V12l3.4 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 3.5h-2a2 2 0 0 0-2 2.2 16.6 16.6 0 0 0 14.7 14.7 2 2 0 0 0 2.2-2v-2a2 2 0 0 0-1.7-2l-2.2-.3a2 2 0 0 0-1.9.9l-.6.9a12.4 12.4 0 0 1-5-5l.9-.6a2 2 0 0 0 .9-1.9l-.3-2.2a2 2 0 0 0-2-1.7Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="5" width="18.5" height="14" rx="2"/> <path d="m3.5 6.75 8.5 6.25 8.5-6.25"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/> <path d="m13.2 5.7 6.3 6.3-6.3 6.3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.4 5.9a.9.9 0 0 1 1.37-.77l8.1 5.3a.9.9 0 0 1 0 1.5l-8.1 5.3a.9.9 0 0 1-1.37-.76V5.9Z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12.04 2.2a9.76 9.76 0 0 0-8.3 14.86L2.2 22l5.07-1.5a9.76 9.76 0 1 0 4.77-18.3Zm0 1.78a7.98 7.98 0 1 1-4.06 14.84l-.3-.18-3 .89.9-2.93-.2-.31A7.98 7.98 0 0 1 12.04 3.98Z"/> <path d="M9.05 7.3c-.18-.42-.37-.43-.55-.44h-.47c-.16 0-.43.06-.65.3-.23.24-.86.84-.86 2.06 0 1.21.88 2.38 1 2.55.13.16 1.7 2.73 4.2 3.72 2.08.82 2.5.66 2.95.62.45-.04 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.18-.06-.1-.22-.16-.46-.28-.24-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.55.11-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.72 6.72 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.36-1.7c-.15-.24-.02-.38.1-.5.11-.11.24-.28.36-.43.12-.14.16-.25.24-.41.08-.16.04-.3-.02-.42-.06-.12-.54-1.33-.76-1.83Z"/></symbol>
+</svg>
+<!--ICONS:END-->
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="#top" aria-label="Speke Apartments Wampewo, home">
+      <img class="light-only" src="assets/logo-official.png" alt="Speke Apartments Wampewo" width="207" height="136">
+      <img class="dark-only" src="assets/logo-white.png" alt="Speke Apartments Wampewo" width="469" height="379">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#register">Apartments</a>
+      <a href="#terms">Long stays</a>
+      <a href="#facilities">Wellness &amp; spa</a>
+      <a href="#position">Location</a>
+      <a href="#departments">Contact</a>
+    </nav>
+    <a class="call" href="#enquiry">Check availability</a>
+  </div>
+</header>
+
+<main id="top">
+  <figure class="film">
+      <div class="film-stage">
+        <video id="film" poster="/media/video/wampewo-hero-poster.jpg" muted loop playsinline preload="none"
+               aria-label="A short film of Speke Apartments Wampewo: the reception, the lounge, an apartment, Calabash Spa and Salon, and the building from the air.">
+          <source src="/media/video/wampewo-hero-720.mp4" type="video/mp4">
+        </video>
+        <button class="film-play" id="film-play" type="button" data-show="false">
+          <span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Play the film</span>
+        </button>
+      </div>
+      <figcaption class="film-caption">
+        <span>Speke Apartments Wampewo — 25 seconds</span>
+        <span>Reception · lounge · apartments · Calabash Spa &amp; Salon · the building from the air</span>
+      </figcaption>
+  </figure>
+
+  <section class="enquiry" id="enquiry">
+    <div class="wrap enquiry-in">
+      <div class="enquiry-head">
+        <h2>Check availability</h2>
+        <p class="enquiry-note">Your dates are checked against the apartment register before anything is held.</p>
+      </div>
+      <form class="search" id="availability-form">
+        <div class="field">
+          <label for="arrive">Arrival</label>
+          <input type="date" id="arrive" name="arrive" required>
+        </div>
+        <div class="field">
+          <label for="depart">Departure</label>
+          <input type="date" id="depart" name="depart" required>
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests" name="guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5 guests</option>
+            <option value="6">6 guests</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="apt">Apartment</label>
+          <select id="apt" name="apt">
+            <option value="">Any available</option>
+            <option>One Bedroom Deluxe</option>
+            <option>One Bedroom Superior</option>
+            <option>Two Bedroom Deluxe</option>
+            <option>Two Bedroom Superior</option>
+            <option>Three Bedroom Apartment</option>
+            <option>Three Bedroom Villa</option>
+            <option>Penthouse</option>
+          </select>
+        </div>
+        <button type="submit">Request availability</button>
+      </form>
+      <p class="enquiry-result" id="enquiry-result">
+        Enter your dates and we will come back with what is free and the rate that applies.
+      </p>
+    </div>
+  </section>
+
+  <section class="opener wrap">
+    <div class="opener-grid">
+      <div>
+        <p class="eyebrow">Serviced apartments · Kololo, Kampala</p>
+        <h1>Seven apartments on a hill, <em>one kilometre</em> from the Central Business District.</h1>
+        <p class="lede">
+          Speke Apartments Wampewo stands in the posh suburb of Wampewo, overlooking the city
+          with scenic views of Kampala. Every apartment is self-catering, with a full kitchen and
+          a private balcony, and the building's own gym, heated pool and spa downstairs.
+        </p>
+      </div>
+      <dl class="address-block">
+        <dt>Address</dt>
+        <dd>Plot 19–21 Wampewo Avenue<br>Kololo, Kampala, Uganda</dd>
+        <dt>Reservations</dt>
+        <dd><code>+256 200 555 000</code></dd>
+        <dt>Part of</dt>
+        <dd>Speke Group of Hotels</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="register wrap" id="register">
+    <div class="section-head">
+      <h2>The apartment register</h2>
+      <p class="eyebrow">Seven categories · one to three bedrooms</p>
+    </div>
+
+    <div class="register-grid">
+      <div>
+        <div class="schedule-key" aria-hidden="true">
+          <span>Category</span><span>Beds</span><span>Sleeps</span><span>From</span>
+        </div>
+        <div class="schedule" id="schedule" role="list"></div>
+        <p class="schedule-note">
+          Rates are indicative, pending management confirmation. Apartment sizes in square
+          metres are not published, so there is no size column — we would rather leave it out
+          than print a figure nobody has measured.
+        </p>
+      </div>
+
+      <div class="stage">
+        <figure class="stage-img">
+          <img id="stage-img" src="assets/one-deluxe.jpg" alt="" width="1200" height="900">
+        </figure>
+        <div class="stage-body">
+          <h3 id="stage-name">One Bedroom Deluxe Apartment</h3>
+          <p id="stage-desc"></p>
+          <dl class="spec">
+            <div><dt>Bedrooms</dt><dd id="spec-beds">1</dd></div>
+            <div><dt>Sleeps</dt><dd id="spec-sleeps">2</dd></div>
+            <div><dt>From, per night</dt><dd id="spec-rate">USD 180</dd></div>
+          </dl>
+          <p style="margin-top:14px"><span class="flag">Rate indicative — awaiting confirmation</span></p>
+          <div class="stage-actions">
+            <a class="btn btn-solid" href="#enquiry">Check these dates</a>
+            <a class="btn" href="#terms">Long-stay quotation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="terms" id="terms">
+    <div class="wrap terms-in">
+      <div class="section-head">
+        <h2>Three ways to take an apartment</h2>
+        <p class="eyebrow">Short · long · corporate</p>
+      </div>
+      <div class="terms-grid">
+        <div class="term">
+          <span class="term-num">i.</span>
+          <h3>By the night</h3>
+          <p>A furnished apartment with a full kitchen instead of a hotel room. Housekeeping, security and the health club included.</p>
+          <ul>
+            <li>Flexible rate, free cancellation up to 48 hours before arrival</li>
+            <li>Confirmed by reservations before any payment is taken</li>
+          </ul>
+        </div>
+        <div class="term">
+          <span class="term-num">ii.</span>
+          <h3>Long stays</h3>
+          <p>Seven nights or more, quoted individually. Tell us your dates, apartment preference and number of guests and reservations will prepare a quotation.</p>
+          <ul>
+            <li>One invoice for the stay</li>
+            <li>Weekly housekeeping and laundry arranged on request</li>
+          </ul>
+        </div>
+        <div class="term">
+          <span class="term-num">iii.</span>
+          <h3>Corporate accounts</h3>
+          <p>For organisations placing staff, consultants and visiting teams in Kampala, with a named contact and agreed terms.</p>
+          <ul>
+            <li>Negotiated rates on application</li>
+            <li>Direct billing and monthly statements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facilities wrap" id="facilities">
+    <div class="section-head">
+      <h2>Wellness and Spa</h2>
+      <p class="eyebrow">All four on site at Wampewo</p>
+    </div>
+    <div class="fac-grid">
+      <article class="fac">
+        <img src="assets/gym.jpg" alt="The health club gym floor with cardio machines and free weights." width="800" height="534">
+        <div class="fac-body"><h3><svg class="ic" aria-hidden="true"><use href="#i-gym"/></svg>Gym Club</h3><p>Cardio and weights, with fitness classes through the week.</p></div>
+      </article>
+      <article class="fac">
+        <img src="assets/pool.jpg" alt="The heated outdoor swimming pool with loungers alongside." width="800" height="534">
+        <div class="fac-body"><h3><svg class="ic" aria-hidden="true"><use href="#i-pool"/></svg>Heated pool</h3><p>Outdoor and heated, open to residents.</p></div>
+      </article>
+      <article class="fac">
+        <img src="assets/spa.jpg" alt="A treatment room at Calabash Spa and Salon with a massage table." width="697" height="465">
+        <div class="fac-body"><h3><svg class="ic" aria-hidden="true"><use href="#i-spa"/></svg>Calabash Spa &amp; Salon</h3><p>Treatments and salon services, booked with the spa directly.</p></div>
+      </article>
+      <article class="fac">
+        <img src="assets/hammam.jpg" alt="The tiled Turkish hammam steam room." width="697" height="466">
+        <div class="fac-body"><h3><svg class="ic" aria-hidden="true"><use href="#i-hammam"/></svg>Turkish hammam</h3><p>A steam and bathing ritual, part of the spa.</p></div>
+      </article>
+    </div>
+
+    <div class="amenities">
+      <p class="eyebrow">In every apartment and across the building</p>
+      <ul class="amenity-list">
+<!--AMENITIES:START-->
+        <li><svg class="ic" aria-hidden="true"><use href="#i-security"/></svg>24/7 Security</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-kitchen"/></svg>Equipped Kitchen</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-fridge"/></svg>Refrigerator</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-shower"/></svg>Shower</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg>High Speed WiFi</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg>Satellite TV</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-malls"/></svg>Nearby Shopping Malls</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pool"/></svg>Heated Swimming Pool</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-elevator"/></svg>Elevator</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-parking"/></svg>Ample Parking</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-aircon"/></svg>Air Conditioning</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-room-service"/></svg>Room Service</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-cctv"/></svg>CCTV Camera</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-power"/></svg>Power Backup</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-dining"/></svg>Dining Area</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-balcony"/></svg>Outdoor Balcony</li>
+<!--AMENITIES:END-->
+</ul>
+    </div>
+  </section>
+
+  <section class="position" id="position">
+    <div class="wrap position-in">
+      <div class="section-head">
+        <h2>Where it puts you</h2>
+        <p class="eyebrow">Kololo, Kampala</p>
+      </div>
+      <div class="position-grid">
+        <div class="distances" id="distances"></div>
+        <div>
+          <figure class="position-img">
+            <img src="assets/aerial.jpg" alt="Speke Apartments Wampewo from the air: the apartment building wrapped around its pool terrace, with Kololo beyond." width="1400" height="788">
+          </figure>
+          <p class="position-note">
+            Plot 19–21 Wampewo Avenue, Kololo. A map goes here once the property confirms the
+            pin — the coordinates are not guessed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="departments wrap" id="departments">
+    <div class="section-head">
+      <h2>Who to ask</h2>
+      <p class="eyebrow">Each desk answers its own line</p>
+    </div>
+    <div class="dept-grid">
+      <article class="dept">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-bed"/></svg>Reservations</h3>
+        <p>Availability, rates, bookings and changes to a stay.</p>
+        <div class="dept-contact">
+          <div class="contact-line"><code>+256 200 555 000</code><button class="copy" type="button" data-copy="+256200555000">Copy</button></div>
+          <div class="contact-line"><code>reservations@spekeapartments.com</code><button class="copy" type="button" data-copy="reservations@spekeapartments.com">Copy</button></div>
+          <a class="wa" href="https://wa.me/256200555000?text=Hello%20Speke%20Apartments%20Wampewo%2C%20I%20would%20like%20to%20check%20availability." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp reservations</a>
+        </div>
+      </article>
+      <article class="dept">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-restaurant"/></svg>La Cabana</h3>
+        <p>The restaurant at the property. Table reservations and in-residence dining.</p>
+        <div class="dept-contact">
+          <div class="contact-line"><code>+256 702 711 009</code><button class="copy" type="button" data-copy="+256702711009">Copy</button></div>
+          <a class="wa" href="https://wa.me/256702711009?text=Hello%20La%20Cabana%20at%20Speke%20Apartments%20Wampewo%2C%20I%20would%20like%20to%20make%20a%20restaurant%20enquiry." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp La Cabana</a>
+        </div>
+      </article>
+      <article class="dept">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-spa"/></svg>Calabash Spa &amp; Salon</h3>
+        <p>Spa treatments, salon appointments and the Turkish hammam.</p>
+        <div class="dept-contact">
+          <div class="contact-line"><code>+256 702 711 056</code><button class="copy" type="button" data-copy="+256702711056">Copy</button></div>
+          <div class="contact-line"><code>calabash@spekeapartments.com</code><button class="copy" type="button" data-copy="calabash@spekeapartments.com">Copy</button></div>
+          <a class="wa" href="https://wa.me/256702711056?text=Hello%20Calabash%20Spa%20and%20Salon%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Calabash</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap faq-in">
+      <div class="section-head">
+        <h2>Asked often</h2>
+        <p class="eyebrow">Answered from published fact only</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Do the apartments have kitchens?</summary>
+          <p>Yes. Every apartment is self-catering, with a fridge, microwave, oven, kettle, toaster and dishwasher.</p>
+        </details>
+        <details>
+          <summary>What facilities are on site?</summary>
+          <p>The Gym Club, a heated swimming pool, the spa and a Turkish hammam are all at the property, along with La Cabana restaurant and Calabash Spa and Salon. Nothing on this page asks you to travel to another property.</p>
+        </details>
+        <details>
+          <summary>Is there parking and backup power?</summary>
+          <p>Yes to both — ample parking, 24/7 security with CCTV, and power backup for the building.</p>
+        </details>
+        <details>
+          <summary>How far is the airport?</summary>
+          <p>Entebbe International Airport is 40 kilometres away, about an hour by car. The Central Business District is one kilometre away, roughly ten minutes.</p>
+        </details>
+        <details>
+          <summary>What are the check-in and check-out times?</summary>
+          <p>Not yet confirmed for publication. Reservations will tell you when you book, and this answer is filled in once the property signs it off.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-grid">
+    <div>
+      <h4>Speke Apartments Wampewo</h4>
+      <p style="font-size:13.5px;color:var(--ink-soft);max-width:34ch">
+        Plot 19–21 Wampewo Avenue, Kololo, Kampala, Uganda. Part of the Speke Group of Hotels.
+      </p>
+    </div>
+    <div>
+      <h4>Apartments</h4>
+      <ul>
+        <li><a href="#register">One bedroom</a></li>
+        <li><a href="#register">Two bedroom</a></li>
+        <li><a href="#register">Three bedroom &amp; villa</a></li>
+        <li><a href="#register">Penthouse</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>The property</h4>
+      <ul>
+        <li><a href="#facilities">Wellness &amp; spa</a></li>
+        <li><a href="#terms">Long stays</a></li>
+        <li><a href="#position">Getting here</a></li>
+        <li><a href="#departments">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-note">
+    <span>Homepage design concept — content and rates pending management approval.</span>
+    <span>Not for publication.</span>
+  </div>
+</footer>
+
+<script>
+/* The register. Bedrooms, occupancy and the "from" rate are the figures the
+   property publishes; every rate is marked indicative. */
+var APARTMENTS = [
+  { name: 'One Bedroom Deluxe Apartment',   beds: 1, sleeps: 2, rate: 180, img: 'assets/one-deluxe.jpg',
+    alt: 'Bedroom of a One Bedroom Deluxe Apartment with a double bed and bedside lamps.',
+    desc: 'One bedroom, a flat-screen TV with satellite channels and a fully equipped kitchen with a dishwasher, fridge, microwave, oven, kettle and toaster.' },
+  { name: 'One Bedroom Superior Apartment', beds: 1, sleeps: 2, rate: 236, img: 'assets/one-superior.jpg',
+    alt: 'A One Bedroom Superior Apartment with a king bed and a window onto the city.',
+    desc: 'The larger of the one-bedroom apartments, with the same full kitchen and satellite television. Suited to guests staying for longer periods.' },
+  { name: 'Two Bedroom Deluxe Apartment',   beds: 2, sleeps: 4, rate: 270, img: 'assets/two-deluxe.jpg',
+    alt: 'A Two Bedroom Deluxe Apartment bedroom with twin beds.',
+    desc: 'Two bedrooms with a full kitchen — microwave, oven, kettle, toaster, dishwasher and fridge — and a private living and dining area.' },
+  { name: 'Two Bedroom Superior Apartment', beds: 2, sleeps: 4, rate: 325, img: 'assets/two-superior.jpg',
+    alt: 'The living area of a Two Bedroom Superior Apartment, opening onto a private balcony.',
+    desc: 'The larger two-bedroom category, with a fully equipped private living area opening onto a balcony.' },
+  { name: 'Three Bedroom Apartment',        beds: 3, sleeps: 6, rate: 472, img: 'assets/three-bed.jpg',
+    alt: 'The living room of a Three Bedroom Apartment with access to a balcony.',
+    desc: 'A self-catering apartment with a fully equipped kitchen and a balcony with a view. Three bedrooms and a generous living area.' },
+  { name: 'Three Bedroom Villa',            beds: 3, sleeps: 6, rate: 413, img: 'assets/villa.jpg',
+    alt: 'A Three Bedroom Villa with its own entrance and living space.',
+    desc: 'Three bedroom suites with king-size double beds, giving plenty of room for multiple sleepers, in a self-contained villa with its own living and dining space.' },
+  { name: 'Penthouse Apartment',            beds: 3, sleeps: 5, rate: 531, img: 'assets/penthouse.jpg',
+    alt: 'The Penthouse Apartment living space, with views over Kampala.',
+    desc: 'The pinnacle of the building, offering some of the best views of the entire city. The most spacious category at Wampewo.' }
+];
+
+var DISTANCES = [
+  { label: 'Central Business District', fig: '1 km',   detail: 'One kilometre from the CBD, approximately ten minutes by car.' },
+  { label: 'Uganda Golf Club',          fig: '5 min',  detail: 'Less than five minutes to drive from the apartments.' },
+  { label: 'Acacia Mall',               fig: '10 min', detail: 'Near one of Kampala’s biggest shopping malls, less than ten minutes away.' },
+  { label: 'Kabira Country Club',       fig: '10 min', detail: 'Our sister hotel, approximately ten minutes’ drive away.' },
+  { label: 'Entebbe International',     fig: '40 km',  detail: 'Uganda’s international airport, about one hour by car.' }
+];
+
+/* Builds an <svg><use> reference to the inline sprite. */
+function icon(key, cls) {
+  var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', cls || 'ic');
+  svg.setAttribute('aria-hidden', 'true');
+  var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', '#i-' + key);
+  svg.appendChild(use);
+  return svg;
+}
+
+var usd = function (n) { return 'USD ' + n.toLocaleString('en-US'); };
+
+var schedule = document.getElementById('schedule');
+APARTMENTS.forEach(function (a, i) {
+  var row = document.createElement('button');
+  row.type = 'button';
+  row.className = 'row';
+  row.setAttribute('role', 'listitem');
+  row.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+  row.innerHTML =
+    '<span class="row-name"></span>' +
+    '<span class="row-fig">' + a.beds + '</span>' +
+    '<span class="row-fig">' + a.sleeps + '</span>' +
+    '<span class="row-rate">' + usd(a.rate) + '</span>';
+  row.querySelector('.row-name').textContent = a.name;
+  row.addEventListener('click', function () { select(i); });
+  schedule.appendChild(row);
+});
+
+var stageImg = document.getElementById('stage-img');
+var stageName = document.getElementById('stage-name');
+var stageDesc = document.getElementById('stage-desc');
+var specBeds = document.getElementById('spec-beds');
+var specSleeps = document.getElementById('spec-sleeps');
+var specRate = document.getElementById('spec-rate');
+
+function select(i) {
+  var a = APARTMENTS[i];
+  stageImg.src = a.img;
+  stageImg.alt = a.alt;
+  stageName.textContent = a.name;
+  stageDesc.textContent = a.desc;
+  specBeds.textContent = a.beds;
+  specSleeps.textContent = a.sleeps;
+  specRate.textContent = usd(a.rate);
+  var rows = schedule.querySelectorAll('.row');
+  for (var r = 0; r < rows.length; r++) {
+    rows[r].setAttribute('aria-current', r === i ? 'true' : 'false');
+  }
+}
+select(0);
+
+var distances = document.getElementById('distances');
+DISTANCES.forEach(function (d) {
+  var el = document.createElement('div');
+  el.className = 'distance';
+  var left = document.createElement('div');
+  var label = document.createElement('div');
+  label.className = 'distance-label';
+  label.appendChild(icon('pin'));
+  label.appendChild(document.createTextNode(d.label));
+  var detail = document.createElement('div');
+  detail.className = 'distance-detail';
+  detail.textContent = d.detail;
+  left.appendChild(label); left.appendChild(detail);
+  var fig = document.createElement('div');
+  fig.className = 'distance-fig';
+  fig.textContent = d.fig;
+  el.appendChild(left); el.appendChild(fig);
+  distances.appendChild(el);
+});
+
+/* The film. It plays itself where motion is welcome; where the viewer has asked
+   for reduced motion it holds on the poster behind a play button. The booking
+   band below never waits on it — preload is off and the poster paints first. */
+var film = document.getElementById('film');
+var filmPlay = document.getElementById('film-play');
+var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function offerPlay() {
+  filmPlay.setAttribute('data-show', 'true');
+  film.setAttribute('controls', 'controls');
+}
+function startFilm() {
+  film.preload = 'auto';
+  var p = film.play();
+  if (p && typeof p.catch === 'function') p.catch(offerPlay);
+}
+if (calm.matches) {
+  offerPlay();
+} else {
+  /* Load the film only once it is actually in view. */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { startFilm(); io.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    io.observe(film);
+  } else {
+    startFilm();
+  }
+}
+filmPlay.addEventListener('click', function () {
+  filmPlay.setAttribute('data-show', 'false');
+  film.preload = 'auto';
+  film.play();
+});
+
+/* No backend here, so the form says what a real enquiry would do rather than
+   pretending a booking was made. */
+var form = document.getElementById('availability-form');
+var result = document.getElementById('enquiry-result');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var arrive = document.getElementById('arrive').value;
+  var depart = document.getElementById('depart').value;
+  var guests = document.getElementById('guests').value;
+  var apt = document.getElementById('apt').value || 'any available apartment';
+  if (!arrive || !depart) { result.textContent = 'Please enter both an arrival and a departure date.'; return; }
+  if (depart <= arrive) { result.textContent = 'Departure must be after arrival.'; return; }
+  var nights = Math.round((new Date(depart) - new Date(arrive)) / 86400000);
+  result.textContent =
+    nights + (nights === 1 ? ' night' : ' nights') + ', ' + guests +
+    (guests === '1' ? ' guest' : ' guests') + ', ' + apt +
+    '. In the finished site this reaches reservations and comes back with what is free and the rate that applies. Nothing is held or charged here.';
+});
+
+/* Copy buttons, with a fallback for viewers whose clipboard is refused. */
+function selectText(btn) {
+  var code = btn.parentNode.querySelector('code');
+  if (!code) return;
+  var range = document.createRange();
+  range.selectNodeContents(code);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  btn.textContent = 'Selected';
+  setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
+}
+Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
+  btn.addEventListener('click', function () {
+    var value = btn.getAttribute('data-copy');
+    var done = function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
+    };
+    try {
+      navigator.clipboard.writeText(value).then(done, function () { selectText(btn); });
+    } catch (err) { selectText(btn); }
+  });
+});
+</script>
+
+</body>
+</html>
