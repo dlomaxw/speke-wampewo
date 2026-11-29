@@ -2,11 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "speke-wampewo",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "port": 3000,
-      "autoPort": true
+      "name": "design-concepts",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["design-concepts/serve.mjs"],
+      "port": 4321
     }
   ]
 }

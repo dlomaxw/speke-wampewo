@@ -1,0 +1,292 @@
+<title>Two Directions for Wampewo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a decision page. Two options presented side by side with equal
+   weight, what they share underneath, and what is still outstanding last.
+   Palette sampled from the property's logo: bronze #3a2019, gold #b48a41. */
+:root {
+  --ink: #2a1a14;
+  --ink-soft: #6d5a4e;
+  --paper: #f6f3ed;
+  --paper-raised: #ffffff;
+  --rule: #ddd4c6;
+  --gold: #8f6a2a;
+  --gold-bright: #b48a41;
+  --bronze: #3a2019;
+  --wash: #f0e8d9;
+  --flag: #7a4a12;
+
+  --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Full width: the page uses the whole screen, the gutter grows with it. */
+  --gl: max(clamp(20px, 3.6vw, 72px), env(safe-area-inset-left, 0px));
+  --gr: max(clamp(20px, 3.6vw, 72px), env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #efe7da; --ink-soft: #a99784; --paper: #171009; --paper-raised: #1f1710;
+    --rule: #39291c; --gold: #c9a159; --gold-bright: #dcb972; --bronze: #0f0a06;
+    --wash: #241a10; --flag: #e3b87c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #efe7da; --ink-soft: #a99784; --paper: #171009; --paper-raised: #1f1710;
+  --rule: #39291c; --gold: #c9a159; --gold-bright: #dcb972; --bronze: #0f0a06;
+  --wash: #241a10; --flag: #e3b87c; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+/* height:auto is load-bearing: without it the HTML height attribute applies as
+   a presentational hint, which beats aspect-ratio and stretches every image. */
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap { max-width: none; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ── Head ─────────────────────────────────────────────────────────────── */
+.head { padding-block: clamp(30px, 5vw, 56px) clamp(26px, 4vw, 42px); border-bottom: 1px solid var(--rule); }
+.head-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.head-brand img { height: 46px; width: auto; }
+.head-brand .light-only { display: block; }
+.head-brand .dark-only { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .head-brand .light-only { display: none; }
+  :root:not([data-theme="light"]) .head-brand .dark-only { display: block; }
+}
+:root[data-theme="dark"] .head-brand .light-only { display: none; }
+:root[data-theme="dark"] .head-brand .dark-only { display: block; }
+.head h1 { font-size: clamp(29px, 4.2vw, 46px); line-height: 1.1; max-width: 20ch; }
+.head p { margin-top: 16px; font-size: 17px; color: var(--ink-soft); max-width: 60ch; }
+
+/* ── Options ──────────────────────────────────────────────────────────── */
+.options { padding-block: clamp(32px, 4.5vw, 54px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.5vw, 30px); }
+@media (max-width: 820px) { .options { grid-template-columns: 1fr; } }
+.option { border: 1px solid var(--rule); background: var(--paper-raised); display: flex; flex-direction: column; }
+.option-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bronze); }
+.option-shot img { width: 100%; height: 100%; object-fit: cover; }
+.option-shot[data-tone="light"] img { filter: saturate(0.94) brightness(1.04); }
+.option-shot[data-tone="dark"] img { filter: saturate(0.88) brightness(0.62); }
+.option-letter {
+  position: absolute; left: 14px; top: 12px;
+  font-family: var(--display); font-size: 34px; line-height: 1; color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+.swatches { display: flex; height: 7px; }
+.swatches span { flex: 1; }
+.option-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.option-body h2 { font-size: 25px; }
+.option-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.option-body > p { font-size: 14.5px; color: var(--ink-soft); }
+.option-spec { margin: 4px 0 0; display: grid; gap: 9px; }
+.option-spec div { display: grid; grid-template-columns: 86px 1fr; gap: 12px; align-items: baseline; }
+.option-spec dt { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.option-spec dd { margin: 0; font-size: 13.5px; }
+.option-open {
+  margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  text-decoration: none; font-size: 14.5px; font-weight: 500;
+  background: var(--bronze); color: #f3ece1; padding: 14px 18px;
+}
+.option-open:hover { background: var(--gold); color: #fff; }
+:root[data-theme="dark"] .option-open { background: var(--gold); color: #1b1206; }
+:root[data-theme="dark"] .option-open:hover { background: var(--gold-bright); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .option-open { background: var(--gold); color: #1b1206; }
+  :root:not([data-theme="light"]) .option-open:hover { background: var(--gold-bright); }
+}
+
+/* ── Shared ───────────────────────────────────────────────────────────── */
+.shared { border-block: 1px solid var(--rule); background: var(--wash); }
+.shared-in { padding-block: clamp(32px, 4.5vw, 54px); }
+.shared h2 { font-size: clamp(23px, 3vw, 32px); }
+.shared > .shared-in > p { margin-top: 10px; font-size: 15px; color: var(--ink-soft); max-width: 62ch; }
+.shared-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 30px); margin-top: 24px; }
+@media (max-width: 820px) { .shared-grid { grid-template-columns: 1fr; } }
+.shared-item h3 { font-size: 18px; }
+.shared-item p { margin-top: 7px; font-size: 13.5px; color: var(--ink-soft); }
+
+/* ── Outstanding ──────────────────────────────────────────────────────── */
+.outstanding { padding-block: clamp(32px, 4.5vw, 54px); }
+.outstanding h2 { font-size: clamp(23px, 3vw, 32px); }
+.outstanding > p { margin-top: 10px; font-size: 15px; color: var(--ink-soft); max-width: 62ch; }
+.todo { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.todo li { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; align-items: baseline; padding: 13px 2px; border-bottom: 1px solid var(--rule); }
+.todo p { font-size: 14.5px; min-width: 0; }
+.todo span { font-size: 11px; letter-spacing: 0.04em; color: var(--flag); background: var(--wash); border: 1px solid var(--rule); padding: 3px 8px; white-space: nowrap; }
+
+/* ── Foot ─────────────────────────────────────────────────────────────── */
+.foot { border-top: 1px solid var(--rule); }
+.foot-in { padding-block: 24px 30px; font-size: 12px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="head wrap">
+  <div class="head-brand">
+    <img class="light-only" src="assets/logo-official.png" alt="Speke Apartments Wampewo" width="207" height="136">
+    <img class="dark-only" src="assets/logo-white.png" alt="Speke Apartments Wampewo" width="469" height="379">
+  </div>
+  <p class="eyebrow">Homepage concepts · for the owner's decision</p>
+  <h1>Two directions for the Wampewo homepage.</h1>
+  <p>
+    Both are built from the same verified content and the same photography, and both open
+    with the property's own 25-second film. What differs is how the page is organised and how
+    it feels. Open each, then tell us which to carry through the rest of the site.
+  </p>
+</header>
+
+<main>
+  <section class="options wrap">
+    <article class="option">
+      <div class="option-shot" data-tone="light">
+        <img src="assets/one-superior.jpg" alt="A One Bedroom Superior Apartment, light and warm, standing in for the lighter design direction." width="1200" height="800">
+        <span class="option-letter">A</span>
+      </div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#f6f3ed"></span><span style="background:#ddd4c6"></span>
+        <span style="background:#8f6a2a"></span><span style="background:#3a2019"></span>
+      </div>
+      <div class="option-body">
+        <p class="option-kicker">Wampewo Avenue</p>
+        <h2>The property register</h2>
+        <p>
+          Light and editorial, in the logo’s warm bronze and gold on paper. The seven apartments
+          are set out as a schedule — bedrooms, occupancy and rate in a column you read down —
+          with photography alongside. It treats the building as an address, not a hotel.
+        </p>
+        <dl class="option-spec">
+          <div><dt>Feels like</dt><dd>A prospectus for a good address</dd></div>
+          <div><dt>Ground</dt><dd>Warm paper, bronze and gold</dd></div>
+          <div><dt>Suits</dt><dd>Long-stay and corporate enquiries</dd></div>
+          <div><dt>Film sits</dt><dd>Full width, opening the page</dd></div>
+          <div><dt>Type</dt><dd>Instrument Serif with Inter</dd></div>
+        </dl>
+        <a class="option-open" href="https://claude.ai/artifact/2DFbLq4pw84X37NPMTRCEu" target="_blank" rel="noopener">
+          <span>Open Design A</span><span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="option">
+      <div class="option-shot" data-tone="dark">
+        <img src="assets/aerial.jpg" alt="Speke Apartments Wampewo from the air at dusk tones, standing in for the darker design direction." width="1400" height="788">
+        <span class="option-letter">B</span>
+      </div>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#0c1211"></span><span style="background:#19231f"></span>
+        <span style="background:#c9a05a"></span><span style="background:#e2c084"></span>
+      </div>
+      <div class="option-body">
+        <p class="option-kicker">Hilltop Kololo</p>
+        <h2>View-led and cinematic</h2>
+        <p>
+          Dark and photographic, on a cool green-black ground with the brand gold as the one
+          warm thing on the page. The film fills the top with nothing written over it, the
+          booking panel floats across its lower edge, and the apartments run as a rail you
+          scroll sideways.
+        </p>
+        <dl class="option-spec">
+          <div><dt>Feels like</dt><dd>A short film with a booking desk</dd></div>
+          <div><dt>Ground</dt><dd>Cool green-black, gold accent</dd></div>
+          <div><dt>Suits</dt><dd>Short stays and leisure bookings</dd></div>
+          <div><dt>Film sits</dt><dd>Full width, with the booking card across it</dd></div>
+          <div><dt>Type</dt><dd>Space Grotesk with Inter</dd></div>
+        </dl>
+        <a class="option-open" href="https://claude.ai/artifact/AuJWdMB1yYNP5kgukxrR5g" target="_blank" rel="noopener">
+          <span>Open Design B</span><span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <section class="shared">
+    <div class="wrap shared-in">
+      <h2>What both do the same way</h2>
+      <p>These are not design choices, so they do not change with your decision.</p>
+      <div class="shared-grid">
+        <div class="shared-item">
+          <h3>Each desk keeps its own line</h3>
+          <p>
+            Reservations, La Cabana and Calabash each have their own number, email and WhatsApp
+            message. A spa enquiry never lands with reservations.
+          </p>
+        </div>
+        <div class="shared-item">
+          <h3>Nothing is invented</h3>
+          <p>
+            Every figure comes from the property's own published material. Where nothing is
+            published — apartment sizes, check-in times — the page says so instead of guessing.
+          </p>
+        </div>
+        <div class="shared-item">
+          <h3>Wampewo only</h3>
+          <p>
+            No Kitante content, bylines or cross-links. The current site credits every Wampewo
+            apartment to Kitante; that is corrected here.
+          </p>
+        </div>
+        <div class="shared-item">
+          <h3>The search asks, it does not sell</h3>
+          <p>
+            Until the booking engine is connected, the form requests availability. It never
+            shows a room as free or takes a payment it cannot honour.
+          </p>
+        </div>
+        <div class="shared-item">
+          <h3>Built to be read</h3>
+          <p>
+            Both work down to a 400px phone, keep visible keyboard focus, and hold the film on
+            a still image for anyone who has asked for less motion.
+          </p>
+        </div>
+        <div class="shared-item">
+          <h3>Your own brand</h3>
+          <p>
+            Colours are sampled from the Speke Apartments Wampewo logo — the bronze and the
+            gold — not chosen freehand.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outstanding wrap">
+    <h2>What we need from you</h2>
+    <p>
+      Both concepts carry placeholders where the property has not published a fact. These are
+      the decisions that unblock the rest of the build.
+    </p>
+    <ul class="todo">
+      <li><p>The seven apartment categories are correct, and whether “One Bedroom Apartment” is still sold</p><span>Inventory</span></li>
+      <li><p>Nightly rates, and whether the discounted figures on the current site still stand</p><span>Rates</span></li>
+      <li><p>Which desk answers each of the four published telephone numbers</p><span>Contacts</span></li>
+      <li><p>Check-in and check-out times</p><span>Policy</span></li>
+      <li><p>Cancellation and refund terms</p><span>Policy</span></li>
+      <li><p>Whether VAT and a service charge apply, and at what rate</p><span>Finance</span></li>
+      <li><p>Apartment sizes in square metres, and bed configurations</p><span>Content</span></li>
+      <li><p>Accessibility — a physical survey, before any claim is published</p><span>Content</span></li>
+      <li><p>Whether airport transfers and breakfast are offered, and at what price</p><span>Extras</span></li>
+      <li><p>The map pin for Plot 19–21 Wampewo Avenue</p><span>Location</span></li>
+      <li><p>Whether the STAAH booking engine stays, and its correct property ID</p><span>Booking</span></li>
+      <li><p>Which payment provider holds the merchant account</p><span>Payments</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Speke Apartments Wampewo · Plot 19–21 Wampewo Avenue, Kololo, Kampala</span>
+    <span>Concepts for review. Not for publication.</span>
+  </div>
+</footer>
+
