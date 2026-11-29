@@ -145,9 +145,17 @@ export const roomTypes = pgTable('room_types', {
   floorplanUrl: text('floorplan_url'),
   virtualTourUrl: text('virtual_tour_url'),
   heroImage: text('hero_image'),
-  /** Rates seen on the legacy site. Indicative only until Revenue confirms. */
+  /**
+   * Indicative "from" rate, in minor units. Read off the SwiftBook engine, not
+   * invented — but still a commercial term, so it renders only where
+   * verification allows. The engine remains the authority at booking time.
+   */
   fromPriceMinor: integer('from_price_minor'),
+  /** Standard rate, shown struck through beside `fromPriceMinor`. */
+  rackPriceMinor: integer('rack_price_minor'),
   fromPriceCurrency: text('from_price_currency').default('USD'),
+  /** The engine's own RoomID, for prefilled hand-off. Null = no verified id. */
+  swiftbookRoomId: text('swiftbook_room_id'),
   totalUnits: integer('total_units').notNull().default(0),
   published: boolean('published').notNull().default(false),
   sortOrder: integer('sort_order').notNull().default(0),

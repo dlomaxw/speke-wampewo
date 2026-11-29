@@ -1,101 +1,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import HomeBookingSearchBar from '@/components/HomeBookingSearchBar';
+import { getApartments, getBookingOptions } from '@/lib/site-data';
 import { buildBookingUrl } from '@/lib/swiftbook';
-import { ROOM_TYPES } from '@/lib/rooms';
 import CardSlider from '@/components/CardSlider';
 import SiteHeader from '@/components/SiteHeader';
 import SectionHeading from '@/components/SectionHeading';
-import HeroCarousel from '@/components/HeroCarousel';
+import HeroVideo from '@/components/HeroVideo';
 import { SLIDER_CARD, SLIDER_CARD_2, SLIDER_CARD_4 } from '@/lib/slider';
 import OffersShowcase from '@/components/OffersShowcase';
 
-export default function HomePage() {
-  // Rates come from ROOM_TYPES so the home page, the search bar and the
-  // apartment pages can never drift apart. Edit prices there, not here.
-  const apartments = [
-    {
-      name: 'One Bedroom Deluxe Apartment',
-      slug: 'one-bedroom-deluxe-apartment',
-      bedrooms: 1,
-      capacity: '2 Guests',
-      image: '/media/one-bedroom-deluxe-apartment.jpg',
-      description:
-        'Self-catering luxury with a flat-screen TV, satellite channels, and a fully equipped kitchen featuring dishwasher, oven, and microwave.',
-      features: ['King/Double Bed', 'Fully Fitted Kitchen', 'Living Area', 'High-speed WiFi'],
-    },
-    {
-      name: 'One Bedroom Superior Apartment',
-      slug: 'one-bedroom-superior-apartment',
-      bedrooms: 1,
-      capacity: '2 Guests',
-      image: '/media/one-bedroom-superior-apartment.jpg',
-      description:
-        'Spacious superior apartment offering expanded living space, premium furniture, modern kitchen appliances, and private balcony.',
-      features: ['Expanded Living Room', 'Balcony with City View', 'Dishwasher & Oven', 'AC & Satellite TV'],
-    },
-    {
-      name: 'Two Bedroom Deluxe Apartment',
-      slug: 'two-bedroom-deluxe-apartment',
-      bedrooms: 2,
-      capacity: '4 Guests',
-      image: '/media/two-bedroom-deluxe-apartment.jpg',
-      description:
-        'Perfect for families and executive groups. Features dual en-suite bedrooms, open-plan dining and lounge, and complete chef kitchen.',
-      features: ['2 En-Suite Bedrooms', 'Separate Dining Hall', 'Spacious Balcony', 'Laundry & Dishwasher'],
-    },
-    {
-      name: 'Two Bedroom Superior Apartment',
-      slug: 'two-bedroom-superior-apartment',
-      bedrooms: 2,
-      capacity: '4 Guests',
-      image: '/media/two-bedroom-superior-apartment.jpg',
-      description:
-        'Elevated luxury with panoramic Kampala views, premium interior styling, expansive lounge, and high-spec amenities.',
-      features: ['Panoramic City Views', 'Luxury Lounge Area', 'Full Chef Kitchen', '24/7 Room Service'],
-    },
-    {
-      name: 'Three Bedroom Apartment',
-      slug: 'three-bedroom-apartment',
-      bedrooms: 3,
-      capacity: '6 Guests',
-      image: '/media/three-bedroom-apartment.jpg',
-      description:
-        'Splendour at its finest. A self-catering three bedroom apartment with a fully equipped kitchen, generous living area and a balcony with a view.',
-      features: ['3 Bedrooms', 'Full Kitchen', 'Generous Living Area', 'Balcony with a View'],
-    },
-    {
-      name: 'Three Bedroom Villa',
-      slug: 'three-bedroom-villa',
-      bedrooms: 3,
-      capacity: '6 Guests',
-      image: '/media/three-bedroom-villa.jpg',
-      description:
-        'A self-contained villa with three bedroom suites, each with a king-size double bed, plus its own living and dining space.',
-      features: ['3 En-Suite Bedrooms', 'King-Size Double Beds', 'Private Living & Dining', 'Self-Contained'],
-    },
-    {
-      name: 'Three Bedroom Penthouse',
-      slug: 'penthouse-apartment',
-      bedrooms: 3,
-      capacity: '6 Guests',
-      image: '/media/penthouse-apartment.jpg',
-      description:
-        'The pinnacle of Kololo residential luxury. Sprawling penthouse suite with private sun terrace, three master suites, and bespoke hosting space.',
-      features: ['Private Sun Terrace', '3 Master Suites', 'Private Lift Access', 'Dedicated Concierge'],
-    },
-  ].map((apt) => {
-    const room = ROOM_TYPES.find((r) => r.slug === apt.slug);
-    return {
-      ...apt,
-      price: room ? room.fromPriceMinor / 100 : null,
-      // Only a genuine reduction is shown struck through.
-      originalPrice:
-        room && room.rackPriceMinor > room.fromPriceMinor
-          ? room.rackPriceMinor / 100
-          : null,
-    };
-  });
+export default async function HomePage() {
+  // Apartments, their rates and their feature chips all come from the
+  // database via getApartments(), which applies the verification gate. They
+  // used to be written out here and in three other files, which is how the
+  // homepage ended up quoting rates the booking engine had moved past.
+  const apartments = await getApartments();
+  const bookingOptions = await getBookingOptions();
 
   const facilities = [
     {
@@ -179,15 +100,17 @@ export default function HomePage() {
 
       <SiteHeader bookingUrl={buildBookingUrl()} />
 
-      {/* Hero: the photographs carry it, with no copy over them. Its height is
-          set here because there is no longer any content to size it. */}
+      {/* Hero: the property's own film carries it, with no copy over it — the
+          film has its own titles burned in. Anyone on reduced motion, Save-Data
+          or a refused autoplay gets the photographs instead. Height is set here
+          because there is no content inside to size it. */}
       <section className="relative h-[62vh] min-h-[460px] max-h-[760px] overflow-hidden">
         {/* The visible headline is gone, but the page still needs one h1 for
             search engines and screen readers. */}
         <h1 className="sr-only">
           Speke Apartments Wampewo — luxury serviced apartments in Kololo, Kampala
         </h1>
-        <HeroCarousel />
+        <HeroVideo />
       </section>
 
       {/* Reserve card. Sits below the hero, then sticks beneath the condensed
@@ -206,7 +129,7 @@ export default function HomePage() {
 
       <section id="book-now" className="lg:sticky lg:top-16 z-40 bg-surface-page">
         <div className="w-full">
-          <HomeBookingSearchBar />
+          <HomeBookingSearchBar options={bookingOptions} />
         </div>
       </section>
 
@@ -226,7 +149,7 @@ export default function HomePage() {
               <Link href={`/apartments/${apt.slug}`} className="relative h-64 w-full overflow-hidden block">
                 <Image
                   src={apt.image}
-                  alt={apt.name}
+                  alt={apt.imageAlt}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />

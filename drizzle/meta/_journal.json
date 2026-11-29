@@ -8,6 +8,13 @@
       "when": 1789281421420,
       "tag": "0000_colossal_night_nurse",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795988147942,
+      "tag": "0001_rapid_human_cannonball",
+      "breakpoints": true
     }
   ]
 }

@@ -189,9 +189,11 @@ export const FACILITIES = [
  * states. sizeSqm, bedConfiguration, bathrooms and accessibility are NOT
  * published anywhere — they stay null and are flagged.
  *
- * `fromPriceMinor` is the discounted "From" figure shown on the source site.
- * It is marked unverified everywhere: rates are a commercial term and the brief
- * requires management confirmation before publication.
+ * RATES. `rackPriceMinor` and `fromPriceMinor` were read off the property's own
+ * SwiftBook booking engine on 2026-11-13 — not from the legacy website, whose
+ * September figures the engine has since moved past. They are stored in minor
+ * units (cents) and marked unverified everywhere: a rate is a commercial term,
+ * and the engine, not this database, is the authority at booking time.
  */
 export const ROOM_TYPES = [
   {
@@ -201,8 +203,9 @@ export const ROOM_TYPES = [
     maxAdults: 2,
     maxChildren: 0,
     maxOccupancy: 2,
-    rackPriceMinor: 23000_0,      // $230 struck-through on source
-    fromPriceMinor: 18000_0,      // $180 shown
+    rackPriceMinor: 25000,
+    fromPriceMinor: 18000,
+    swiftbookRoomId: '186301',
     shortDescription:
       'One bedroom, a flat-screen TV with satellite channels and a fully equipped kitchen.',
     description:
@@ -226,8 +229,9 @@ export const ROOM_TYPES = [
     maxAdults: 2,
     maxChildren: 0,
     maxOccupancy: 2,
-    rackPriceMinor: 28000_0,
-    fromPriceMinor: 23600_0,
+    rackPriceMinor: 25000,
+    fromPriceMinor: 18800,
+    swiftbookRoomId: '158603',
     shortDescription:
       'A larger one bedroom apartment with satellite television and a full kitchen.',
     description:
@@ -251,8 +255,9 @@ export const ROOM_TYPES = [
     maxAdults: 4,
     maxChildren: 0,
     maxOccupancy: 4,
-    rackPriceMinor: 30000_0,
-    fromPriceMinor: 27000_0,
+    rackPriceMinor: 30000,
+    fromPriceMinor: 21600,
+    swiftbookRoomId: '217536',
     shortDescription:
       'Two bedrooms with a full kitchen and a fully equipped private living space.',
     description:
@@ -272,8 +277,9 @@ export const ROOM_TYPES = [
     maxAdults: 4,
     maxChildren: 0,
     maxOccupancy: 4,
-    rackPriceMinor: 37000_0,
-    fromPriceMinor: 32500_0,
+    rackPriceMinor: 37000,
+    fromPriceMinor: 26000,
+    swiftbookRoomId: '158606',
     shortDescription:
       'A larger two bedroom apartment with a full kitchen and private living space.',
     description:
@@ -293,8 +299,9 @@ export const ROOM_TYPES = [
     maxAdults: 6,
     maxChildren: 0,
     maxOccupancy: 6,
-    rackPriceMinor: 48000_0,
-    fromPriceMinor: 47200_0,
+    rackPriceMinor: 42000,
+    fromPriceMinor: 28300,
+    swiftbookRoomId: null,
     shortDescription:
       'A self-catering three bedroom apartment with a full kitchen and a balcony with a view.',
     description:
@@ -317,8 +324,9 @@ export const ROOM_TYPES = [
     maxAdults: 6,
     maxChildren: 0,
     maxOccupancy: 6,
-    rackPriceMinor: 42000_0,
-    fromPriceMinor: 41300_0,
+    rackPriceMinor: 42000,
+    fromPriceMinor: 28300,
+    swiftbookRoomId: '158610',
     shortDescription:
       'Three bedroom suites with king-size double beds and room for multiple sleepers.',
     description:
@@ -344,8 +352,9 @@ export const ROOM_TYPES = [
     maxAdults: 5,
     maxChildren: 0,
     maxOccupancy: 5,
-    rackPriceMinor: 54000_0,
-    fromPriceMinor: 53100_0,
+    rackPriceMinor: 54000,
+    fromPriceMinor: 37800,
+    swiftbookRoomId: '158612',
     shortDescription:
       'The pinnacle of the building, with some of the best views of the city.',
     description:
@@ -374,8 +383,9 @@ export const ROOM_TYPES = [
     maxAdults: 2,
     maxChildren: 0,
     maxOccupancy: 2,
-    rackPriceMinor: 30000_0,
-    fromPriceMinor: 29500_0,
+    rackPriceMinor: 30000,
+    fromPriceMinor: 29500,
+    swiftbookRoomId: null,
     shortDescription:
       'One bedroom with a flat-screen TV with satellite channels and a fully equipped kitchen.',
     description:
@@ -565,27 +575,27 @@ export const EXTRAS = [
   {
     code: 'AIRPORT-ARRIVAL', name: 'Airport transfer — arrival',
     description: 'Private transfer from Entebbe International Airport to the property.',
-    priceMinor: 5000_0, pricingMode: 'per_stay', departmentKey: 'reservations',
+    priceMinor: 5000, pricingMode: 'per_stay', departmentKey: 'reservations',
   },
   {
     code: 'AIRPORT-DEPARTURE', name: 'Airport transfer — departure',
     description: 'Private transfer from the property to Entebbe International Airport.',
-    priceMinor: 5000_0, pricingMode: 'per_stay', departmentKey: 'reservations',
+    priceMinor: 5000, pricingMode: 'per_stay', departmentKey: 'reservations',
   },
   {
     code: 'BREAKFAST', name: 'Daily breakfast',
     description: 'Breakfast at La Cabana for each guest, each morning.',
-    priceMinor: 1500_0, pricingMode: 'per_person_night', departmentKey: 'dining',
+    priceMinor: 1500, pricingMode: 'per_person_night', departmentKey: 'dining',
   },
   {
     code: 'AIRPORT-MEET', name: 'Meet and greet',
     description: 'Meet and greet on arrival at the airport.',
-    priceMinor: 2000_0, pricingMode: 'per_stay', departmentKey: 'reservations',
+    priceMinor: 2000, pricingMode: 'per_stay', departmentKey: 'reservations',
   },
   {
     code: 'LAUNDRY', name: 'Laundry package',
     description: 'Weekly laundry service for long stays.',
-    priceMinor: 3000_0, pricingMode: 'per_night', departmentKey: 'front_office',
+    priceMinor: 3000, pricingMode: 'per_night', departmentKey: 'front_office',
   },
 ];
 

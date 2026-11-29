@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ROOM_TYPES, type RoomType } from '@/lib/rooms';
+import { getApartment, getApartmentSlugs } from '@/lib/site-data';
 import BookingPriceCalculator from '@/components/BookingPriceCalculator';
 
 interface Props {
@@ -10,26 +10,28 @@ interface Props {
 
 export const dynamic = 'force-dynamic';
 
+export async function generateStaticParams() {
+  return (await getApartmentSlugs()).map((slug) => ({ slug }));
+}
+
 export default async function ApartmentPage({ params }: Props) {
   const { slug } = await params;
-  const room = ROOM_TYPES.find((r: RoomType) => r.slug === slug);
+  const room = await getApartment(slug);
 
   if (!room) {
     notFound();
   }
 
-  const nightlyRate =
-    room.fromPriceMinor >= 100_000
-      ? Math.round(room.fromPriceMinor / 1000)
-      : Math.round(room.fromPriceMinor / 100);
-  const rackRate =
-    room.rackPriceMinor >= 100_000
-      ? Math.round(room.rackPriceMinor / 1000)
-      : Math.round(room.rackPriceMinor / 100);
-  const discountPercent = Math.round(((rackRate - nightlyRate) / rackRate) * 100);
+  // Rates arrive from the database already in whole currency units, and are
+  // null when verification withholds them.
+  const nightlyRate = room.price;
+  const rackRate = room.originalPrice;
+  const discountPercent =
+    nightlyRate != null && rackRate != null && rackRate > nightlyRate
+      ? Math.round(((rackRate - nightlyRate) / rackRate) * 100)
+      : 0;
 
-  // Map image slugs to public media URLs
-  const galleryImages: string[] = room.images.map((img: string) => `/media/${img}.jpg`);
+  const galleryImages: string[] = room.images.map((i) => i.url);
 
   return (
     <div className="min-h-screen bg-surface-page text-ink-primary">
@@ -65,16 +67,24 @@ export default async function ApartmentPage({ params }: Props) {
           <div className="bg-surface-raised p-5 rounded-xl border border-hairline flex items-center gap-6">
             <div>
               <span className="text-xs text-ink-muted block">Direct Rate</span>
-              <div className="flex items-baseline gap-2">
-                <span className="text-2xl sm:text-3xl font-bold text-brand-bronze-ink">
-                  ${nightlyRate}
-                </span>
-                <span className="text-xs text-ink-muted">/ night</span>
-              </div>
-              {discountPercent > 0 && (
-                <div className="text-[11px] text-emerald-700 mt-0.5">
-                  Save {discountPercent}% vs Standard Rack (${rackRate})
+              {nightlyRate == null ? (
+                <div className="text-sm text-ink-secondary max-w-xs">
+                  Rate on application — reservations will confirm for your dates.
                 </div>
+              ) : (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl sm:text-3xl font-bold text-brand-bronze-ink">
+                      ${nightlyRate}
+                    </span>
+                    <span className="text-xs text-ink-muted">/ night</span>
+                  </div>
+                  {discountPercent > 0 && (
+                    <div className="text-[11px] text-emerald-700 mt-0.5">
+                      Save {discountPercent}% vs Standard Rack (${rackRate})
+                    </div>
+                  )}
+                </>
               )}
             </div>
             <a
@@ -90,8 +100,8 @@ export default async function ApartmentPage({ params }: Props) {
         <section className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="md:col-span-2 relative h-80 sm:h-[480px] rounded-2xl overflow-hidden border border-hairline">
             <Image
-              src={room.heroImage}
-              alt={room.name}
+              src={room.image}
+              alt={room.imageAlt}
               fill
               priority
               className="object-cover"
@@ -178,14 +188,33 @@ export default async function ApartmentPage({ params }: Props) {
 
           {/* Right Column: Reactive Direct Booking & WhatsApp Quotation */}
           <div id="book-apartment" className="lg:col-span-1">
-            <BookingPriceCalculator
-              roomName={room.name}
-              roomSlug={room.slug}
-              nightlyRate={nightlyRate}
-              rackRate={rackRate}
-              bedrooms={room.bedrooms}
-              maxOccupancy={room.maxOccupancy}
-            />
+            {/* The calculator can only quote against a confirmed rate. Where
+                verification withholds one, the guest gets an enquiry route
+                rather than an invented figure. */}
+            {nightlyRate != null && rackRate != null ? (
+              <BookingPriceCalculator
+                roomName={room.name}
+                roomSlug={room.slug}
+                nightlyRate={nightlyRate}
+                rackRate={rackRate}
+                bedrooms={room.bedrooms}
+                maxOccupancy={room.maxOccupancy}
+              />
+            ) : (
+              <div className="bg-surface-raised p-6 rounded-xl border border-hairline">
+                <h3 className="font-serif text-lg text-ink-primary">Request a rate</h3>
+                <p className="mt-2 text-sm text-ink-muted">
+                  Rates for the {room.name} are confirmed by reservations for your dates.
+                  Tell us when you would like to stay and we will come back with a price.
+                </p>
+                <a
+                  href="/contact"
+                  className="mt-4 inline-flex items-center justify-center w-full rounded-md bg-brand-bronze-ink px-4 py-3 text-sm font-semibold text-ink-on-scrim transition-colors hover:opacity-90"
+                >
+                  Request availability
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </main>

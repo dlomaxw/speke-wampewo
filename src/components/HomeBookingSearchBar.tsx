@@ -2,13 +2,22 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 
-import { ROOM_TYPES } from '@/lib/rooms';
+import type { BookingOption } from '@/lib/site-data';
 import { buildBookingUrl } from '@/lib/swiftbook';
 
 /** Matches the condensed header height, so the bar parks directly under it. */
 const DOCK_OFFSET = 64;
 
-export default function HomeBookingSearchBar() {
+interface Props {
+  /**
+   * Supplied by the server from the database, so this bar can never quote a
+   * rate the apartment pages have moved past. A client component cannot read
+   * the database itself, which is why these arrive as props.
+   */
+  options: BookingOption[];
+}
+
+export default function HomeBookingSearchBar({ options }: Props) {
   const barRef = useRef<HTMLDivElement | null>(null);
   const [docked, setDocked] = useState(false);
 
@@ -33,26 +42,13 @@ export default function HomeBookingSearchBar() {
     };
   }, []);
 
-  // Rates come from ROOM_TYPES, the one place they are edited. The short
-  // labels stay here because they are display copy, not data.
-  const SHORT_NAMES: Record<string, string> = {
-    'one-bedroom-deluxe-apartment': '1 Bedroom Deluxe',
-    'one-bedroom-superior-apartment': '1 Bedroom Superior',
-    'two-bedroom-deluxe-apartment': '2 Bedroom Deluxe',
-    'two-bedroom-superior-apartment': '2 Bedroom Superior',
-    'three-bedroom-apartment': '3 Bedroom Apartment',
-    'three-bedroom-villa': '3 Bedroom Villa',
-    'penthouse-apartment': '3 Bedroom Penthouse',
-  };
-
-  const apartmentOptions = Object.keys(SHORT_NAMES)
-    .map((slug) => {
-      const room = ROOM_TYPES.find((r) => r.slug === slug);
-      return room
-        ? { slug, name: SHORT_NAMES[slug], price: room.fromPriceMinor / 100 }
-        : null;
-    })
-    .filter((o): o is { slug: string; name: string; price: number } => o !== null);
+  // Short display labels are copy, not data, so they stay here; everything
+  // priced comes from `options`.
+  const apartmentOptions = options.map((o) => ({
+    slug: o.slug,
+    name: o.shortName,
+    price: o.price,
+  }));
 
   const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const defaultOutStr = useMemo(() => {
@@ -61,7 +57,7 @@ export default function HomeBookingSearchBar() {
     return d.toISOString().slice(0, 10);
   }, []);
 
-  const [selectedSlug, setSelectedSlug] = useState(apartmentOptions[0].slug);
+  const [selectedSlug, setSelectedSlug] = useState(apartmentOptions[0]?.slug ?? '');
   const [checkIn, setCheckIn] = useState(todayStr);
   const [checkOut, setCheckOut] = useState(defaultOutStr);
 
@@ -78,7 +74,10 @@ export default function HomeBookingSearchBar() {
     return diff > 0 ? diff : 0;
   }, [checkIn, checkOut]);
 
-  const subtotal = nights * selectedApt.price;
+  // A rate can be absent: verification withholds unconfirmed commercial terms
+  // in production. The bar then says so rather than quoting "$null".
+  const nightly = selectedApt?.price ?? null;
+  const subtotal = nightly == null ? null : nights * nightly;
   // Rates are tax inclusive, as the engine quotes them, so nothing is added
   // here. Adding 18% on top would over-quote the guest against the figure
   // they see on the very next screen.
@@ -124,7 +123,7 @@ export default function HomeBookingSearchBar() {
           >
             {apartmentOptions.map((apt) => (
               <option key={apt.slug} value={apt.slug}>
-                {apt.name} (${apt.price}/night)
+                {apt.name}{apt.price == null ? '' : ` ($${apt.price}/night)`}
               </option>
             ))}
           </select>
@@ -171,10 +170,16 @@ export default function HomeBookingSearchBar() {
       <div hidden={docked} className="mt-4 pt-3 border-t border-hairline/80 flex flex-wrap justify-between items-center text-xs text-ink-secondary gap-2">
         <div className="flex items-center gap-2">
           <span className="text-brand-bronze-ink font-semibold">{nights} Night{nights !== 1 ? 's' : ''} Selected:</span>
-          <span>
-            ${selectedApt.price} × {nights} = ${subtotal}
-          </span>
-          <span className="text-ink-muted">(VAT included)</span>
+          {nightly == null ? (
+            <span>Rate on application — reservations will confirm.</span>
+          ) : (
+            <>
+              <span>
+                ${nightly} × {nights} = ${subtotal}
+              </span>
+              <span className="text-ink-muted">(VAT included)</span>
+            </>
+          )}
         </div>
         <div className="flex items-baseline gap-2">
           <span className="text-ink-muted">Total Quote:</span>

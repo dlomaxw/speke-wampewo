@@ -174,7 +174,9 @@ async function main() {
       virtualTourUrl: tour,
       heroImage: rt.heroImage,
       fromPriceMinor: rt.fromPriceMinor,
+      rackPriceMinor: rt.rackPriceMinor,
       fromPriceCurrency: 'USD',
+      swiftbookRoomId: 'swiftbookRoomId' in rt ? rt.swiftbookRoomId ?? null : null,
       totalUnits: rt.totalUnits,
       published: 'published' in rt ? rt.published !== false : true,
       sortOrder: rt.sortOrder,
@@ -182,7 +184,7 @@ async function main() {
       // details below are not, and the per-field notes say so.
       verification: 'verified',
       verificationNotes: {
-        fromPrice: 'Rate transcribed from the legacy website. Revenue must confirm before publication.',
+        fromPrice: 'Read off the SwiftBook engine on 2026-11-13. Revenue must confirm before publication; the engine remains the authority at booking time.',
         sizeSqm: 'Apartment size is not published anywhere. Requires measurement.',
         bedConfiguration: 'bedConfiguration' in rt && rt.bedConfiguration
           ? 'Transcribed from the legacy website.'
@@ -218,7 +220,9 @@ async function main() {
 
     // Physical units, so availability is counted rather than guessed.
     for (let n = 1; n <= rt.totalUnits; n += 1) {
-      const code = `${rt.slug.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6)}-${String(n).padStart(2, '0')}`;
+      // Initials of the slug's words, so Deluxe and Superior do not collide.
+      const prefix = rt.slug.split('-').map((w) => w[0]).join('').toUpperCase().slice(0, 6);
+      const code = `${prefix}-${String(n).padStart(2, '0')}`;
       await upsert(db, s.units as never, s.units.id as never, `unit_${rt.slug}_${n}`, {
         roomTypeId: id, code, status: 'active',
         notes: 'Seeded placeholder. Replace with the actual unit schedule.',
