@@ -11,3 +11,6 @@ build/
 assets/source-library/
 .vercel
 coverage/
+
+.vercel
+.env*

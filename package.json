@@ -2,10 +2,10 @@
   "name": "speke-wampewo",
   "version": "1.0.0",
   "private": true,
-  "description": "Speke Apartments Wampewo — website, booking engine, CRM and staff dashboard",
+  "description": "Speke Apartments Wampewo \u2014 website, booking engine, CRM and staff dashboard",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/migrate-deploy.ts && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,8 @@
     "db:reset": "node -e \"require('fs').rmSync('.pglite',{recursive:true,force:true})\" && npm run db:setup",
     "media:build": "tsx scripts/build-media.ts",
     "test": "tsx --test tests/*.test.ts",
-    "verify": "npm run typecheck && npm run test"
+    "verify": "npm run typecheck && npm run test",
+    "build:only": "next build"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1130.0",
