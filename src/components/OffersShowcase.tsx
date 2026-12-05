@@ -33,6 +33,7 @@ interface Props {
 }
 
 const TABS: { key: string; name: string; desk: ContactKey }[] = [
+  { key: 'all', name: 'All offers', desk: 'reservations' },
   { key: 'accommodation', name: 'Accommodation', desk: 'reservations' },
   { key: 'dining', name: 'La Cabana', desk: 'dining' },
   { key: 'spa', name: 'Spa & Salon', desk: 'spa' },
@@ -41,12 +42,14 @@ const TABS: { key: string; name: string; desk: ContactKey }[] = [
 ];
 
 export default function OffersShowcase({ offers }: Props) {
-  const available = TABS.filter((t) => offers.some((o) => o.category === t.key));
-  const [active, setActive] = useState(available[0]?.key ?? 'accommodation');
+  const available = TABS.filter(
+    (t) => t.key === 'all' || offers.some((o) => o.category === t.key),
+  );
+  const [active, setActive] = useState(available[0]?.key ?? 'all');
 
   if (available.length === 0) return null;
 
-  const shown = offers.filter((o) => o.category === active);
+  const shown = active === 'all' ? offers : offers.filter((o) => o.category === active);
   const desk = available.find((t) => t.key === active)?.desk ?? 'reservations';
   const contact = CONTACTS[desk];
 
@@ -71,7 +74,7 @@ export default function OffersShowcase({ offers }: Props) {
             >
               {t.name}
               <span className="ml-1.5 opacity-60">
-                {offers.filter((o) => o.category === t.key).length}
+                {t.key === 'all' ? offers.length : offers.filter((o) => o.category === t.key).length}
               </span>
             </button>
           ))}
@@ -87,6 +90,7 @@ export default function OffersShowcase({ offers }: Props) {
             count={shown.length}
             perView={3}
             hint="Swipe for more offers"
+            autoPlay
           >
             {shown.map((o) => (
               <figure
