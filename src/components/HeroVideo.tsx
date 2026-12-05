@@ -126,11 +126,14 @@ export default function HeroVideo() {
       </video>
 
       {/* WCAG 2.2.2: the film loops, so there has to be a way to stop it. */}
+      {/* Icon only on a phone: the hero is 211px tall there and a labelled
+          pill sits across the film's own titles. The accessible name stays. */}
       <button
         type="button"
         onClick={toggle}
         aria-pressed={!playing}
-        className="absolute bottom-5 right-5 z-20 flex items-center gap-2 rounded-pill bg-brand-espresso/55 px-3.5 py-2 text-xs font-medium text-ink-on-scrim backdrop-blur-sm transition-colors hover:bg-brand-espresso/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+        aria-label={playing ? 'Pause film' : 'Play film'}
+        className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 flex items-center gap-2 rounded-pill bg-brand-espresso/55 p-2 sm:px-3.5 sm:py-2 text-xs font-medium text-ink-on-scrim backdrop-blur-sm transition-colors hover:bg-brand-espresso/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5" fill="currentColor">
           {playing ? (
@@ -139,7 +142,7 @@ export default function HeroVideo() {
             <path d="M8.4 5.9a.9.9 0 0 1 1.37-.77l8.1 5.3a.9.9 0 0 1 0 1.5l-8.1 5.3a.9.9 0 0 1-1.37-.76V5.9Z" />
           )}
         </svg>
-        {playing ? 'Pause film' : 'Play film'}
+        <span className="hidden sm:inline">{playing ? 'Pause film' : 'Play film'}</span>
       </button>
     </div>
   );
