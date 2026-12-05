@@ -30,7 +30,7 @@
  * production. Retire this once the dashboard can edit content: from then on
  * the database is authoritative and re-seeding would overwrite real edits.
  */
-export const CONTENT_VERSION = '2026-12-05.1';
+export const CONTENT_VERSION = '2026-12-05.2';
 
 export const SOURCE = 'https://www.spekeapartments.com/wampewo/ (captured 2026-09-13)';
 
@@ -69,14 +69,19 @@ export const DEPARTMENTS = [
     key: 'reservations',
     name: 'Reservations',
     description: 'Availability, rates, bookings and amendments.',
-    phone: '+256 200 555 000',
-    phoneE164: '+256200555000',
+    phone: '+256 702 711 009',
+    phoneE164: '+256702711009',
     email: 'reservations@spekeapartments.com',
-    whatsappE164: '+256200555000',
+    whatsappE164: '+256702711009',
     whatsappEnabled: true,
     hours: null,
     sortOrder: 1,
-    // Published in the header and footer of the source site.
+    /**
+     * Corrected 5 Dec 2026. The site footer lists four numbers without saying
+     * which desk answers which; we had guessed. The property's own festive
+     * accommodation artwork states "For Inquiries & Bookings +256 702 711 009
+     * | +256 752 711 704", so this is reservations, not dining.
+     */
     verification: 'verified',
   },
   {
@@ -96,29 +101,35 @@ export const DEPARTMENTS = [
     key: 'dining',
     name: 'La Cabana Restaurant',
     description: 'Restaurant reservations and in-residence dining.',
-    phone: '+256 702 711 009',
-    phoneE164: '+256702711009',
+    phone: '+256 702 711 152',
+    phoneE164: '+256702711152',
     email: null,
-    whatsappE164: '+256702711009',
+    whatsappE164: '+256702711152',
     whatsappEnabled: true,
     hours: null,
     sortOrder: 3,
-    // The number is published; its attribution to dining is not. Confirm.
-    verification: 'unverified',
+    /**
+     * Corrected 5 Dec 2026 from La Cabana's own Christmas Eve artwork:
+     * "For Reservations. Call +256 702 711 152". Not the 702 711 009 we had.
+     */
+    verification: 'verified',
   },
   {
     key: 'spa',
     name: 'Calabash Spa and Salon',
     description: 'Spa treatments, salon appointments and the Turkish hammam.',
-    phone: '+256 702 711 056',
-    phoneE164: '+256702711056',
+    phone: '+256 702 711 087',
+    phoneE164: '+256702711087',
     email: 'calabash@spekeapartments.com',
-    whatsappE164: '+256702711056',
+    whatsappE164: '+256702711087',
     whatsappEnabled: true,
     hours: null,
     sortOrder: 4,
-    // Email is published against Calabash; the number's desk needs confirming.
-    verification: 'unverified',
+    /**
+     * Corrected 5 Dec 2026 from Calabash's own festive artwork, which gives
+     * "0702 711 087 / 0702 711 286". The second line is the alternate.
+     */
+    verification: 'verified',
   },
   {
     key: 'gym',

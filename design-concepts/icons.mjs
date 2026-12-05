@@ -156,6 +156,32 @@ export const ICONS = [
            <path d="M8.8 21.5h6.4"/>`,
   },
 
+
+  /* ── Social ─────────────────────────────────────────────────────────── */
+  {
+    key: 'facebook', label: 'Facebook', fill: true,
+    body: `<path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.9h-2.33V22c4.78-.76 8.45-4.92 8.45-9.94Z"/>`,
+  },
+  {
+    key: 'instagram', label: 'Instagram',
+    body: `<rect x="3" y="3" width="18" height="18" rx="5"/>
+           <circle cx="12" cy="12" r="4"/>
+           <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>`,
+  },
+  {
+    key: 'x', label: 'X', fill: true,
+    body: `<path d="M17.53 3h3.2l-6.99 7.99L22 21h-6.44l-5.04-6.59L4.74 21H1.53l7.48-8.55L2 3h6.6l4.56 6.03L17.53 3Zm-1.12 16.08h1.77L7.68 4.83H5.78l10.63 14.25Z"/>`,
+  },
+  {
+    key: 'tripadvisor', label: 'Tripadvisor',
+    body: `<circle cx="7.4" cy="13" r="4.3"/>
+           <circle cx="16.6" cy="13" r="4.3"/>
+           <circle cx="7.4" cy="13" r="1.4" fill="currentColor" stroke="none"/>
+           <circle cx="16.6" cy="13" r="1.4" fill="currentColor" stroke="none"/>
+           <path d="M8.6 7.2A11.4 11.4 0 0 1 12 6.7c1.2 0 2.3.17 3.4.5"/>
+           <path d="M3.1 8.7h3.4M17.5 8.7h3.4"/>`,
+  },
+
   /* ── Journey and contact ────────────────────────────────────────────── */
   {
     key: 'bed', label: 'Bedrooms',

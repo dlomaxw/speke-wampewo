@@ -285,7 +285,8 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
 @media (max-width: 780px) { .foot-grid { grid-template-columns: 1fr; } }
 .foot h4 { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 11px; font-weight: 600; }
 .foot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; }
-.foot a { text-decoration: none; }
+.foot a { text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+.foot a .ic { width: 1em; height: 1em; color: var(--gold); }
 .foot a:hover { color: var(--gold); }
 .foot-note { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
 
@@ -332,6 +333,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
 .review-card { border: 1px solid var(--rule); background: var(--paper-raised); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 .review-card h3 { font-size: 21px; }
 .review-card p { font-size: 14.5px; color: var(--ink-soft); }
+.ta-mark .ic { width: 1.15em; height: 1.15em; color: var(--gold); }
 .ta-mark { display: inline-flex; align-items: center; gap: 9px; font-family: var(--body); font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
 .ta-dots { display: inline-flex; gap: 3px; }
 .ta-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: block; }
@@ -363,6 +365,10 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
   <symbol id="i-spa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c0-5.2 3.1-8.4 7.3-9.3-.9 5.2-3.1 8.4-7.3 9.3Z"/> <path d="M12 20.5c0-5.2-3.1-8.4-7.3-9.3.9 5.2 3.1 8.4 7.3 9.3Z"/> <path d="M12 20.5c-1.8-3.6-1.8-8.3 0-12.5 1.8 4.2 1.8 8.9 0 12.5Z"/></symbol>
   <symbol id="i-hammam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 2.5c0 2-1.5 2-1.5 3.9s1.5 1.9 1.5 3.8"/> <path d="M14.8 2.5c0 2-1.5 2-1.5 3.9s1.5 1.9 1.5 3.8"/> <path d="M3.5 13.5h17a8.5 8.5 0 0 1-8.5 8 8.5 8.5 0 0 1-8.5-8Z"/></symbol>
   <symbol id="i-restaurant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.1 0-7.5 2.4-7.5 5.4h15c0-3-3.4-5.4-7.5-5.4Z"/> <path d="M4.5 8.9v2.3a7.5 7.5 0 0 0 15 0V8.9"/> <path d="M12 18.7v2.8"/> <path d="M8.8 21.5h6.4"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.9h-2.33V22c4.78-.76 8.45-4.92 8.45-9.94Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/> <circle cx="12" cy="12" r="4"/> <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.53 3h3.2l-6.99 7.99L22 21h-6.44l-5.04-6.59L4.74 21H1.53l7.48-8.55L2 3h6.6l4.56 6.03L17.53 3Zm-1.12 16.08h1.77L7.68 4.83H5.78l10.63 14.25Z"/></symbol>
+  <symbol id="i-tripadvisor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.4" cy="13" r="4.3"/> <circle cx="16.6" cy="13" r="4.3"/> <circle cx="7.4" cy="13" r="1.4" fill="currentColor" stroke="none"/> <circle cx="16.6" cy="13" r="1.4" fill="currentColor" stroke="none"/> <path d="M8.6 7.2A11.4 11.4 0 0 1 12 6.7c1.2 0 2.3.17 3.4.5"/> <path d="M3.1 8.7h3.4M17.5 8.7h3.4"/></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-6.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V19"/> <path d="M3 15.5h18"/> <path d="M7.5 10.5V8.2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2.3"/> <path d="M3 19v1.8M21 19v1.8"/></symbol>
   <symbol id="i-guests" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/> <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/> <path d="M16.2 5.2a3.1 3.1 0 0 1 0 5.9"/> <path d="M17.4 14.6a5.5 5.5 0 0 1 3.1 4.9"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/> <circle cx="12" cy="10.2" r="2.6"/></symbol>
@@ -473,7 +479,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
         <dt>Address</dt>
         <dd>Plot 19–21 Wampewo Avenue<br>Kololo, Kampala, Uganda</dd>
         <dt>Reservations</dt>
-        <dd><code>+256 200 555 000</code></dd>
+        <dd><code>+256 702 711 009</code></dd>
         <dt>Part of</dt>
         <dd>Speke Group of Hotels</dd>
       </dl>
@@ -651,7 +657,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
     </div>
     <div class="review-grid">
       <article class="review-card">
-        <span class="ta-mark"><span class="ta-dots"><i></i><i></i><i></i><i></i><i></i></span>Tripadvisor</span>
+        <span class="ta-mark"><svg class="ic" aria-hidden="true"><use href="#i-tripadvisor"/></svg>Tripadvisor</span>
         <h3>La Cabana Restaurant</h3>
         <p>
           The restaurant at Speke Apartments Wampewo has its own Tripadvisor page.
@@ -660,7 +666,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
         <a class="btn btn-solid" href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener">Read the reviews on Tripadvisor</a>
       </article>
       <article class="review-card">
-        <span class="ta-mark"><span class="ta-dots"><i></i><i></i><i></i><i></i><i></i></span>Tripadvisor</span>
+        <span class="ta-mark"><svg class="ic" aria-hidden="true"><use href="#i-tripadvisor"/></svg>Tripadvisor</span>
         <h3>The apartments</h3>
         <p>
           We have no Tripadvisor listing for the apartments themselves — only the
@@ -720,26 +726,26 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
         <h3><svg class="ic" aria-hidden="true"><use href="#i-bed"/></svg>Reservations</h3>
         <p>Availability, rates, bookings and changes to a stay.</p>
         <div class="dept-contact">
-          <div class="contact-line"><code>+256 200 555 000</code><button class="copy" type="button" data-copy="+256200555000">Copy</button></div>
+          <div class="contact-line"><code>+256 702 711 009</code><button class="copy" type="button" data-copy="+256702711009">Copy</button></div>
           <div class="contact-line"><code>reservations@spekeapartments.com</code><button class="copy" type="button" data-copy="reservations@spekeapartments.com">Copy</button></div>
-          <a class="wa" href="https://wa.me/256200555000?text=Hello%20Speke%20Apartments%20Wampewo%2C%20I%20would%20like%20to%20check%20availability." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp reservations</a>
+          <a class="wa" href="https://wa.me/256702711009?text=Hello%20Speke%20Apartments%20Wampewo%2C%20I%20would%20like%20to%20check%20availability." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp reservations</a>
         </div>
       </article>
       <article class="dept">
         <h3><svg class="ic" aria-hidden="true"><use href="#i-restaurant"/></svg>La Cabana</h3>
         <p>The restaurant at the property. Table reservations and in-residence dining.</p>
         <div class="dept-contact">
-          <div class="contact-line"><code>+256 702 711 009</code><button class="copy" type="button" data-copy="+256702711009">Copy</button></div>
-          <a class="wa" href="https://wa.me/256702711009?text=Hello%20La%20Cabana%20at%20Speke%20Apartments%20Wampewo%2C%20I%20would%20like%20to%20make%20a%20restaurant%20enquiry." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp La Cabana</a>
+          <div class="contact-line"><code>+256 702 711 152</code><button class="copy" type="button" data-copy="+256702711152">Copy</button></div>
+          <a class="wa" href="https://wa.me/256702711152?text=Hello%20La%20Cabana%20at%20Speke%20Apartments%20Wampewo%2C%20I%20would%20like%20to%20make%20a%20restaurant%20enquiry." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp La Cabana</a>
         </div>
       </article>
       <article class="dept">
         <h3><svg class="ic" aria-hidden="true"><use href="#i-spa"/></svg>Calabash Spa &amp; Salon</h3>
         <p>Spa treatments, salon appointments and the Turkish hammam.</p>
         <div class="dept-contact">
-          <div class="contact-line"><code>+256 702 711 056</code><button class="copy" type="button" data-copy="+256702711056">Copy</button></div>
+          <div class="contact-line"><code>+256 702 711 087</code><button class="copy" type="button" data-copy="+256702711087">Copy</button></div>
           <div class="contact-line"><code>calabash@spekeapartments.com</code><button class="copy" type="button" data-copy="calabash@spekeapartments.com">Copy</button></div>
-          <a class="wa" href="https://wa.me/256702711056?text=Hello%20Calabash%20Spa%20and%20Salon%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Calabash</a>
+          <a class="wa" href="https://wa.me/256702711087?text=Hello%20Calabash%20Spa%20and%20Salon%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Calabash</a>
         </div>
       </article>
     </div>
@@ -798,11 +804,11 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
     <div>
       <h4>Follow</h4>
       <ul>
-        <li><a href="https://www.facebook.com/spekeapartmentswampewo/" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href="https://instagram.com/speke_apartments_wampewo/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://twitter.com/spekeapartment/" target="_blank" rel="noopener">X</a></li>
-        <li><a href="https://whatsapp.com/channel/0029VaoHjDQHFxP2ktAzjO39" target="_blank" rel="noopener">WhatsApp channel</a></li>
-        <li><a href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener">La Cabana on Tripadvisor</a></li>
+        <li><a href="https://www.facebook.com/spekeapartmentswampewo/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a></li>
+        <li><a href="https://instagram.com/speke_apartments_wampewo/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+        <li><a href="https://twitter.com/spekeapartment/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>X</a></li>
+        <li><a href="https://whatsapp.com/channel/0029VaoHjDQHFxP2ktAzjO39" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp channel</a></li>
+        <li><a href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tripadvisor"/></svg>La Cabana on Tripadvisor</a></li>
       </ul>
     </div>
       <h4>The property</h4>

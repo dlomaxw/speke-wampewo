@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import HomeBookingSearchBar from '@/components/HomeBookingSearchBar';
 import { getApartments, getBookingOptions } from '@/lib/site-data';
+import { Icon, type IconKey } from '@/components/Icons';
 import { buildBookingUrl } from '@/lib/swiftbook';
 import CardSlider from '@/components/CardSlider';
 import SiteHeader from '@/components/SiteHeader';
@@ -90,11 +91,11 @@ export default async function HomePage() {
   ];
 
   // Taken from the property's own site, not searched for.
-  const social = [
-    { name: 'Facebook', href: 'https://www.facebook.com/spekeapartmentswampewo/' },
-    { name: 'Instagram', href: 'https://instagram.com/speke_apartments_wampewo/' },
-    { name: 'X', href: 'https://twitter.com/spekeapartment/' },
-    { name: 'WhatsApp channel', href: 'https://whatsapp.com/channel/0029VaoHjDQHFxP2ktAzjO39' },
+  const social: { name: string; href: string; icon: IconKey }[] = [
+    { name: 'Facebook', href: 'https://www.facebook.com/spekeapartmentswampewo/', icon: 'facebook' },
+    { name: 'Instagram', href: 'https://instagram.com/speke_apartments_wampewo/', icon: 'instagram' },
+    { name: 'X', href: 'https://twitter.com/spekeapartment/', icon: 'x' },
+    { name: 'WhatsApp channel', href: 'https://whatsapp.com/channel/0029VaoHjDQHFxP2ktAzjO39', icon: 'whatsapp' },
   ];
 
   const TRIPADVISOR_LA_CABANA =
@@ -412,7 +413,10 @@ export default async function HomePage() {
           <SectionHeading title="What guests say" subtitle="Reviews are published, not collected here" />
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">Tripadvisor</span>
+              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">
+                <Icon name="tripadvisor" size="1.15em" />
+                Tripadvisor
+              </span>
               <h3 className="font-serif text-xl text-ink-primary">La Cabana Restaurant</h3>
               <p className="text-sm text-ink-secondary leading-relaxed">
                 The restaurant at Speke Apartments Wampewo has its own Tripadvisor page. Ratings and
@@ -428,7 +432,10 @@ export default async function HomePage() {
               </a>
             </article>
             <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">Tripadvisor</span>
+              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">
+                <Icon name="tripadvisor" size="1.15em" />
+                Tripadvisor
+              </span>
               <h3 className="font-serif text-xl text-ink-primary">The apartments</h3>
               <p className="text-sm text-ink-secondary leading-relaxed">
                 There is no Tripadvisor listing for the apartments themselves yet — only the
@@ -536,8 +543,9 @@ export default async function HomePage() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-brand-bronze-ink transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-brand-bronze-ink transition-colors"
                   >
+                    <Icon name={l.icon} size="1.05em" />
                     {l.name}
                   </a>
                 </li>
@@ -547,8 +555,9 @@ export default async function HomePage() {
                   href={TRIPADVISOR_LA_CABANA}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-brand-bronze-ink transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-brand-bronze-ink transition-colors"
                 >
+                  <Icon name="tripadvisor" size="1.05em" />
                   La Cabana on Tripadvisor
                 </a>
               </li>
