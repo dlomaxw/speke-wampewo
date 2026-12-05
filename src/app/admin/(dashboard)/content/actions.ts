@@ -8,6 +8,8 @@ import { settings } from '@/db/schema';
 import { audit, requirePermission } from '@/lib/auth';
 import { getCollection, type Field } from '@/lib/collections';
 import { newId } from '@/lib/ids';
+import { mediaAssets } from '@/db/schema';
+import { uploadImage } from '@/lib/storage';
 
 /**
  * Create, update and delete for every content collection.
@@ -57,16 +59,31 @@ async function lockContent() {
   });
 }
 
-function validate(fields: Field[], form: FormData) {
+/**
+ * Reads the submitted form into column values.
+ *
+ * An empty optional field is left OUT rather than written as null. Several
+ * columns are NOT NULL with a default — verification, sortOrder, category —
+ * so writing null to them fails the insert, while omitting them lets the
+ * default apply and leaves the stored value alone on an update.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function validate(fields: Field[], form: FormData, table: any) {
   const errors: string[] = [];
   const values: Record<string, unknown> = {};
+
   for (const field of fields) {
     const value = coerce(field, form.get(field.name));
+
     if (field.required && (value === null || value === '')) {
       errors.push(`${field.label} is required.`);
+      continue;
     }
+
+    if (value === null && table?.[field.name]?.notNull) continue;
     values[field.name] = value;
   }
+
   return { errors, values };
 }
 
@@ -75,7 +92,36 @@ export async function saveRecord(collectionKey: string, id: string | null, form:
   if (!collection) throw new Error(`No collection named ${collectionKey}`);
 
   const user = await requirePermission(collection.edit);
-  const { errors, values } = validate(collection.fields, form);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const table = collection.table as any;
+  const { errors, values } = validate(collection.fields, form, table);
+
+  // An image field can carry either a chosen path or a newly uploaded file.
+  // A file wins: someone who picked one meant to replace what was there.
+  for (const field of collection.fields.filter((f) => f.type === 'image')) {
+    const picked = form.get(`${field.name}__file`);
+    if (!(picked instanceof File) || picked.size === 0) continue;
+
+    const result = await uploadImage(picked, collectionKey);
+    if (!result.ok) {
+      errors.push(`${field.label}: ${result.error}`);
+      continue;
+    }
+    values[field.name] = result.url;
+
+    // Record it so it appears in the picker next time.
+    const db = await getDb();
+    await db.insert(mediaAssets).values({
+      id: newId('media'),
+      url: result.url as string,
+      filename: result.filename as string,
+      alt: '',
+      mimeType: picked.type,
+      bytes: result.bytes ?? null,
+      category: collectionKey,
+      uploadedBy: user.email,
+    }).onConflictDoNothing();
+  }
 
   if (errors.length > 0) {
     const q = new URLSearchParams({ error: errors.join(' ') });
@@ -83,8 +129,6 @@ export async function saveRecord(collectionKey: string, id: string | null, form:
   }
 
   const db = await getDb();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const table = collection.table as any;
 
   if (id) {
     const [before] = await db.select().from(table).where(eq(table.id, id)).limit(1);

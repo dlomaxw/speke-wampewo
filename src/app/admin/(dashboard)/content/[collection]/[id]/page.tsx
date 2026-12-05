@@ -7,6 +7,7 @@ import { requireUser } from '@/lib/auth';
 import { can } from '@/lib/rbac';
 import { getCollection, type Field } from '@/lib/collections';
 import { saveRecord } from '../../actions';
+import { isConfigured, unavailableReason } from '@/lib/storage';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,8 +20,14 @@ const INPUT =
   'w-full rounded-md border border-hairline bg-surface-page px-3 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-brand-antique';
 
 function FieldInput({
-  field, value, mediaOptions,
-}: { field: Field; value: unknown; mediaOptions: { url: string; label: string }[] }) {
+  field, value, mediaOptions, canUpload, uploadNote,
+}: {
+  field: Field;
+  value: unknown;
+  mediaOptions: { url: string; label: string }[];
+  canUpload: boolean;
+  uploadNote: string | null;
+}) {
   const v = value === null || value === undefined ? '' : String(value);
 
   switch (field.type) {
@@ -77,8 +84,29 @@ function FieldInput({
           </datalist>
           <p className="text-[11px] text-ink-muted">
             Choose from the {mediaOptions.length} images already on the site, or paste a path.
-            Uploading new files needs the storage keys — see the handover.
           </p>
+
+          <div className="rounded-md border border-dashed border-hairline p-3">
+            <label
+              htmlFor={`${field.name}__file`}
+              className="block text-[11px] font-semibold uppercase tracking-wider text-ink-secondary mb-2"
+            >
+              Or upload a new image
+            </label>
+            <input
+              id={`${field.name}__file`}
+              type="file"
+              name={`${field.name}__file`}
+              accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+              disabled={!canUpload}
+              className="block w-full text-xs text-ink-secondary file:mr-3 file:rounded-md file:border-0 file:bg-brand-bronze-ink file:px-3 file:py-2 file:text-xs file:font-semibold file:text-ink-on-scrim disabled:opacity-50"
+            />
+            <p className="mt-2 text-[11px] text-ink-muted">
+              {canUpload
+                ? 'JPG, PNG, WebP, AVIF or GIF, up to 12MB. An upload replaces whatever is above.'
+                : uploadNote}
+            </p>
+          </div>
         </div>
       );
 
@@ -108,6 +136,9 @@ export default async function EditRecord({ params, searchParams }: Props) {
     if (!found) notFound();
     record = found;
   }
+
+  const canUpload = isConfigured();
+  const uploadNote = unavailableReason();
 
   const media = await db.select().from(mediaAssets).limit(400);
   const mediaOptions = media
@@ -139,14 +170,20 @@ export default async function EditRecord({ params, searchParams }: Props) {
         </p>
       )}
 
-      <form action={save} className="mt-6 space-y-6">
+      <form action={save} encType="multipart/form-data" className="mt-6 space-y-6">
         {collection.fields.map((field) => (
           <div key={field.name}>
             <label htmlFor={field.name} className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary mb-2">
               {field.label}
               {field.required && <span className="text-red-700 ml-1">*</span>}
             </label>
-            <FieldInput field={field} value={record[field.name]} mediaOptions={mediaOptions} />
+            <FieldInput
+              field={field}
+              value={record[field.name]}
+              mediaOptions={mediaOptions}
+              canUpload={canUpload}
+              uploadNote={uploadNote}
+            />
             {field.help && <p className="mt-1.5 text-[11px] text-ink-muted">{field.help}</p>}
           </div>
         ))}
