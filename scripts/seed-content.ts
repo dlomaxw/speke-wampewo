@@ -22,6 +22,16 @@
  * byline or cross-link is reproduced here.
  */
 
+/**
+ * Bumped whenever the content below changes.
+ *
+ * The deploy step compares this with the value stored in the database and
+ * re-seeds when they differ, which is how a content correction reaches
+ * production. Retire this once the dashboard can edit content: from then on
+ * the database is authoritative and re-seeding would overwrite real edits.
+ */
+export const CONTENT_VERSION = '2026-12-05.1';
+
 export const SOURCE = 'https://www.spekeapartments.com/wampewo/ (captured 2026-09-13)';
 
 export const PROPERTY = {

@@ -14,7 +14,7 @@ import { getDb } from '../src/db';
 import * as s from '../src/db/schema';
 import { DEFAULT_SETTINGS, DEFAULT_TEMPLATES, PIPELINES } from '../src/lib/constants';
 import {
-  AMENITIES, CANCELLATION_POLICIES, DEPARTMENTS, DISTANCES, EXTRAS, FAQS,
+  AMENITIES, CONTENT_VERSION, CANCELLATION_POLICIES, DEPARTMENTS, DISTANCES, EXTRAS, FAQS,
   GUIDES, OFFERS, PAGES, PROPERTY, REDIRECTS, ROOM_TYPES, SOURCE, TAXES,
   VIRTUAL_TOURS,
 } from './seed-content';
@@ -60,6 +60,21 @@ async function upsert<T extends Record<string, unknown>>(
     await anyDb.update(table).set(values).where(eq(idColumn, id));
   } else {
     await anyDb.insert(table).values({ ...values, id });
+  }
+}
+
+/** Stores a single settings key, replacing any existing value. */
+async function upsertSetting(key: string, value: unknown, description: string) {
+  const db = await getDb();
+  const [row] = await db.select().from(s.settings).where(eq(s.settings.key, key)).limit(1);
+  if (row) {
+    await db.update(s.settings)
+      .set({ value: value as never, updatedBy: 'seed', updatedAt: new Date() })
+      .where(eq(s.settings.key, key));
+  } else {
+    await db.insert(s.settings).values({
+      key, value: value as never, description, updatedBy: 'seed',
+    });
   }
 }
 
@@ -378,6 +393,10 @@ async function main() {
       updatedBy: 'seed',
     });
   }
+
+  await upsertSetting('content_version', CONTENT_VERSION,
+    'Content revision the database was last seeded from.');
+  console.log(`  content version ${CONTENT_VERSION}`);
 
   console.log('\nDone.');
   console.log(`Sign in at /admin/login — starter password: ${STARTER_PASSWORD}`);

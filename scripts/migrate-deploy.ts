@@ -9,15 +9,20 @@
  *
  * Idempotent: drizzle records which migrations have run and skips them.
  *
- * It then seeds, but ONLY when the database is still empty. The seed upserts
- * content rows, so running it on every deploy would quietly revert whatever
- * staff had edited in the dashboard since the last one. Gating on an empty
- * room_types table means it populates a new database once and never touches a
- * working one again.
+ * It then seeds when the database is empty, and re-seeds when the content in
+ * the repository is newer than what the database holds — compared through
+ * CONTENT_VERSION. Without that second case a content correction could never
+ * reach a database that had already been populated.
+ *
+ * This is safe only while nothing else writes content. Once the dashboard can
+ * edit it, the database becomes authoritative and this must be retired, or a
+ * deploy would overwrite real edits.
  *
  * Without DATABASE_URL it does nothing and exits cleanly, so a local build or
  * a CI run with no database still works.
  */
+import { CONTENT_VERSION } from './seed-content';
+
 const url =
   process.env.DATABASE_URL ||
   process.env.POSTGRES_URL ||
@@ -45,6 +50,7 @@ async function main() {
 
   const client = postgres(direct, { max: 1, ssl: 'require', connect_timeout: 30 });
   let empty = false;
+  let stale = false;
   try {
     await migrate(drizzle(client), { migrationsFolder: './drizzle' });
     console.log('[migrate-deploy] Migrations applied.');
@@ -52,18 +58,34 @@ async function main() {
     const [{ count }] = await client`select count(*)::int as count from room_types`;
     empty = Number(count) === 0;
     console.log(`[migrate-deploy] room_types holds ${count} row(s).`);
+
+    // A content correction has to be able to reach a database that is already
+    // populated, or a fix like "the apartments have no dishwasher" never
+    // leaves the repository.
+    if (!empty) {
+      const rows = await client`select value from settings where key = 'content_version'`;
+      const stored = rows[0]?.value ?? null;
+      if (stored !== CONTENT_VERSION) {
+        console.log(`[migrate-deploy] Content version ${stored ?? 'unset'} -> ${CONTENT_VERSION}.`);
+        stale = true;
+      } else {
+        console.log(`[migrate-deploy] Content version ${stored} is current.`);
+      }
+    }
   } finally {
     await client.end({ timeout: 5 });
   }
 
-  if (!empty) {
-    console.log('[migrate-deploy] Database already populated; not seeding.');
+  if (!empty && !stale) {
+    console.log('[migrate-deploy] Database populated and current; not seeding.');
     return;
   }
 
   // Seeded in a child process because the seed script ends with process.exit,
   // which would otherwise take the build down with it.
-  console.log('[migrate-deploy] Empty database — seeding once.');
+  console.log(empty
+    ? '[migrate-deploy] Empty database — seeding.'
+    : '[migrate-deploy] Content changed — re-seeding.');
   const { spawnSync } = await import('node:child_process');
   const res = spawnSync(
     process.execPath,
