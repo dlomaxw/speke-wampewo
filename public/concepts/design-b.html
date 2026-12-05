@@ -321,6 +321,21 @@ details p { padding: 0 2px 17px; font-size: 14.5px; color: var(--fg-soft); max-w
 .dist-label { display: flex; align-items: center; gap: 8px; }
 .dist-label .ic { color: var(--gold); width: .95em; height: .95em; }
 
+/* ── Map, facility set, nearby ────────────────────────────────────────── */
+.map-frame { margin: 0; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--bg-raised); }
+.map-frame iframe { display: block; width: 100%; height: clamp(240px, 32vw, 340px); border: 0; }
+.facility-set { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.facility-set li { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 14px; color: var(--fg-soft); }
+.facility-set .ic { color: var(--gold); }
+.nearby { margin-top: clamp(28px, 4vw, 44px); }
+.nearby ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; margin: 16px 0 0; padding: 0; list-style: none; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.nearby li { background: var(--bg); padding: 13px 15px; }
+.nearby b { display: block; font-size: 14px; font-weight: 500; }
+.nearby span { font-size: 12.5px; color: var(--fg-soft); }
+.foot-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -530,6 +545,14 @@ details p { padding: 0 2px 17px; font-size: 14.5px; color: var(--fg-soft); max-w
       <li><svg class="ic" aria-hidden="true"><use href="#i-balcony"/></svg>Outdoor Balcony</li>
 <!--AMENITIES:END-->
 </ul>
+    <ul class="facility-set">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-gym"/></svg>Gym</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pool"/></svg>Heated swimming pool</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-spa"/></svg>Sauna</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-hammam"/></svg>Steam room</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg>WiFi</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-parking"/></svg>Parking</li>
+    </ul>
   </section>
 
   <section class="stays" id="stays">
@@ -581,10 +604,24 @@ details p { padding: 0 2px 17px; font-size: 14.5px; color: var(--fg-soft); max-w
         <figure class="loc-img">
           <img src="/concepts/assets/aerial.jpg" alt="Speke Apartments Wampewo from the air: the apartment building wrapped around its pool terrace, with Kololo beyond." width="1400" height="788">
         </figure>
-        <p class="loc-note">
-          A map goes here once the property confirms the pin. The coordinates are not guessed.
-        </p>
+          <figure class="map-frame">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.755876645668!2d32.593415714753235!3d0.32055749976612713!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb9115376da3%3A0xab5a5b4eaeedbad4!2sSpeke+Apartments!5e0!3m2!1sen!2sug!4v1541995940487"
+              title="Map showing Speke Apartments Wampewo on Wampewo Avenue, Kololo, Kampala"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              width="600" height="320"></iframe>
+          </figure>
       </div>
+    </div>
+  
+    <div class="nearby">
+      <p class="eyebrow">Nearby</p>
+      <ul>
+        <li><b>Uganda Golf Club</b><span>Under 5 minutes by car</span></li>
+        <li><b>Acacia Mall</b><span>Under 10 minutes by car</span></li>
+        <li><b>Central Business District</b><span>1 km, about 10 minutes</span></li>
+        <li><b>Kabira Country Club</b><span>About 10 minutes by car</span></li>
+      </ul>
     </div>
   </section>
 
@@ -633,7 +670,7 @@ details p { padding: 0 2px 17px; font-size: 14.5px; color: var(--fg-soft); max-w
     <div class="faq-list">
       <details open>
         <summary>Do the apartments have kitchens?</summary>
-        <p>Yes. Every apartment is self-catering, with a fridge, microwave, oven, kettle, toaster and dishwasher.</p>
+        <p>Yes. Every apartment is self-catering, with a fully equipped kitchen: fridge, microwave, oven, kettle and toaster.</p>
       </details>
       <details>
         <summary>What facilities are on site?</summary>
@@ -674,7 +711,17 @@ details p { padding: 0 2px 17px; font-size: 14.5px; color: var(--fg-soft); max-w
         </ul>
       </div>
       <div>
-        <h4>The property</h4>
+      <div>
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/spekeapartmentswampewo/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://instagram.com/speke_apartments_wampewo/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://twitter.com/spekeapartment/" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://whatsapp.com/channel/0029VaoHjDQHFxP2ktAzjO39" target="_blank" rel="noopener">WhatsApp channel</a></li>
+        <li><a href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener">La Cabana on Tripadvisor</a></li>
+      </ul>
+    </div>
+      <h4>The property</h4>
         <ul>
           <li><a href="#facilities">Wellness &amp; spa</a></li>
           <li><a href="#stays">Long stays</a></li>
@@ -698,7 +745,7 @@ details p { padding: 0 2px 17px; font-size: 14.5px; color: var(--fg-soft); max-w
 var APARTMENTS = [
   { name: 'One Bedroom Deluxe',   beds: 1, sleeps: 2, rate: 180, img: 'assets/one-deluxe.jpg',
     alt: 'Bedroom of a One Bedroom Deluxe Apartment with a double bed and bedside lamps.',
-    desc: 'Satellite television and a full kitchen with a dishwasher, fridge, microwave, oven, kettle and toaster.' },
+    desc: 'Satellite television and a full kitchen with a fridge, microwave, oven, kettle and toaster.' },
   { name: 'One Bedroom Superior', beds: 1, sleeps: 2, rate: 236, img: 'assets/one-superior.jpg',
     alt: 'A One Bedroom Superior Apartment with a king bed and a window onto the city.',
     desc: 'The larger one-bedroom apartment, suited to guests staying for longer periods.' },

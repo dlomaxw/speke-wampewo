@@ -303,6 +303,28 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
 .distance-label { display: flex; align-items: center; gap: 8px; }
 .distance-label .ic { color: var(--gold); width: .95em; height: .95em; }
 
+/* ── Map, facility set, dining band, nearby ───────────────────────────── */
+.map-frame { margin: 0; border: 1px solid #5c4536; background: var(--bronze); }
+.map-frame iframe { display: block; width: 100%; height: clamp(240px, 32vw, 340px); border: 0; }
+.facility-set { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.facility-set li { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; border: 1px solid var(--rule); padding: 7px 12px; background: var(--paper-raised); }
+.facility-set .ic { color: var(--gold); }
+.dining { background: var(--paper-raised); border-block: 1px solid var(--rule); }
+.dining-in { padding-block: clamp(40px, 5.5vw, 70px); }
+.dining-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 50px); margin-top: 24px; align-items: center; }
+@media (max-width: 880px) { .dining-grid { grid-template-columns: 1fr; } }
+.dining-grid figure { margin: 0; border: 1px solid var(--rule); }
+.dining-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.dining-body p { font-size: 15px; color: var(--ink-soft); margin-top: 10px; }
+.nearby { margin-top: clamp(28px, 4vw, 44px); }
+.nearby ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; margin: 16px 0 0; padding: 0; list-style: none; background: #5c4536; border: 1px solid #5c4536; }
+.nearby li { background: var(--bronze); padding: 13px 15px; }
+.nearby b { display: block; font-size: 14px; font-weight: 500; }
+.nearby span { font-size: 12.5px; color: #bcab96; }
+.foot-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -349,6 +371,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
     <nav class="nav" aria-label="Main">
       <a href="#register">Apartments</a>
       <a href="#terms">Long stays</a>
+      <a href="#dining">La Cabana</a>
       <a href="#facilities">Wellness &amp; spa</a>
       <a href="#position">Location</a>
       <a href="#departments">Contact</a>
@@ -425,7 +448,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
     <div class="opener-grid">
       <div>
         <p class="eyebrow">Serviced apartments · Kololo, Kampala</p>
-        <h1>Seven apartments on a hill, <em>one kilometre</em> from the Central Business District.</h1>
+        <h1>Seven types of apartment on a hill, <em>one kilometre</em> from the Central Business District.</h1>
         <p class="lede">
           Speke Apartments Wampewo stands in the posh suburb of Wampewo, overlooking the city
           with scenic views of Kampala. Every apartment is self-catering, with a full kitchen and
@@ -568,6 +591,41 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
         <li><svg class="ic" aria-hidden="true"><use href="#i-balcony"/></svg>Outdoor Balcony</li>
 <!--AMENITIES:END-->
 </ul>
+    <ul class="facility-set">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-gym"/></svg>Gym</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pool"/></svg>Heated swimming pool</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-spa"/></svg>Sauna</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-hammam"/></svg>Steam room</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg>WiFi</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-parking"/></svg>Parking</li>
+    </ul>
+    </div>
+  </section>
+
+
+  <section class="dining" id="dining">
+    <div class="wrap dining-in">
+      <div class="section-head">
+        <h2>La Cabana</h2>
+        <p class="eyebrow">The restaurant at the property</p>
+      </div>
+      <div class="dining-grid">
+        <figure>
+          <img src="/concepts/assets/dining.jpg" alt="A table laid at La Cabana, the restaurant at Speke Apartments Wampewo." width="1353" height="904">
+        </figure>
+        <div class="dining-body">
+          <p>
+            La Cabana is the restaurant at Speke Apartments Wampewo, serving residents and
+            visitors. Table reservations and in-residence dining are handled by the restaurant
+            directly, not by reservations.
+          </p>
+          <p><span class="flag">Opening hours and menu awaiting confirmation</span></p>
+          <div class="stage-actions">
+            <a class="btn btn-solid" href="#departments">Contact La Cabana</a>
+            <a class="btn" href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener">Reviews on Tripadvisor</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -583,12 +641,25 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
           <figure class="position-img">
             <img src="/concepts/assets/aerial.jpg" alt="Speke Apartments Wampewo from the air: the apartment building wrapped around its pool terrace, with Kololo beyond." width="1400" height="788">
           </figure>
-          <p class="position-note">
-            Plot 19–21 Wampewo Avenue, Kololo. A map goes here once the property confirms the
-            pin — the coordinates are not guessed.
-          </p>
+          <figure class="map-frame">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.755876645668!2d32.593415714753235!3d0.32055749976612713!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb9115376da3%3A0xab5a5b4eaeedbad4!2sSpeke+Apartments!5e0!3m2!1sen!2sug!4v1541995940487"
+              title="Map showing Speke Apartments Wampewo on Wampewo Avenue, Kololo, Kampala"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              width="600" height="320"></iframe>
+          </figure>
         </div>
       </div>
+    </div>
+  
+    <div class="nearby">
+      <p class="eyebrow">Nearby</p>
+      <ul>
+        <li><b>Uganda Golf Club</b><span>Under 5 minutes by car</span></li>
+        <li><b>Acacia Mall</b><span>Under 10 minutes by car</span></li>
+        <li><b>Central Business District</b><span>1 km, about 10 minutes</span></li>
+        <li><b>Kabira Country Club</b><span>About 10 minutes by car</span></li>
+      </ul>
     </div>
   </section>
 
@@ -636,7 +707,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
       <div class="faq-list">
         <details open>
           <summary>Do the apartments have kitchens?</summary>
-          <p>Yes. Every apartment is self-catering, with a fridge, microwave, oven, kettle, toaster and dishwasher.</p>
+          <p>Yes. Every apartment is self-catering, with a fully equipped kitchen: fridge, microwave, oven, kettle and toaster.</p>
         </details>
         <details>
           <summary>What facilities are on site?</summary>
@@ -677,6 +748,16 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
       </ul>
     </div>
     <div>
+    <div>
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/spekeapartmentswampewo/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://instagram.com/speke_apartments_wampewo/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://twitter.com/spekeapartment/" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://whatsapp.com/channel/0029VaoHjDQHFxP2ktAzjO39" target="_blank" rel="noopener">WhatsApp channel</a></li>
+        <li><a href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener">La Cabana on Tripadvisor</a></li>
+      </ul>
+    </div>
       <h4>The property</h4>
       <ul>
         <li><a href="#facilities">Wellness &amp; spa</a></li>
@@ -698,13 +779,13 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
 var APARTMENTS = [
   { name: 'One Bedroom Deluxe Apartment',   beds: 1, sleeps: 2, rate: 180, img: 'assets/one-deluxe.jpg',
     alt: 'Bedroom of a One Bedroom Deluxe Apartment with a double bed and bedside lamps.',
-    desc: 'One bedroom, a flat-screen TV with satellite channels and a fully equipped kitchen with a dishwasher, fridge, microwave, oven, kettle and toaster.' },
+    desc: 'One bedroom, a flat-screen TV with satellite channels and a fully equipped kitchen with a fridge, microwave, oven, kettle and toaster.' },
   { name: 'One Bedroom Superior Apartment', beds: 1, sleeps: 2, rate: 236, img: 'assets/one-superior.jpg',
     alt: 'A One Bedroom Superior Apartment with a king bed and a window onto the city.',
     desc: 'The larger of the one-bedroom apartments, with the same full kitchen and satellite television. Suited to guests staying for longer periods.' },
   { name: 'Two Bedroom Deluxe Apartment',   beds: 2, sleeps: 4, rate: 270, img: 'assets/two-deluxe.jpg',
     alt: 'A Two Bedroom Deluxe Apartment bedroom with twin beds.',
-    desc: 'Two bedrooms with a full kitchen — microwave, oven, kettle, toaster, dishwasher and fridge — and a private living and dining area.' },
+    desc: 'Two bedrooms with a full kitchen — microwave, oven, kettle, toaster and fridge — and a private living and dining area.' },
   { name: 'Two Bedroom Superior Apartment', beds: 2, sleeps: 4, rate: 325, img: 'assets/two-superior.jpg',
     alt: 'The living area of a Two Bedroom Superior Apartment, opening onto a private balcony.',
     desc: 'The larger two-bedroom category, with a fully equipped private living area opening onto a balcony.' },

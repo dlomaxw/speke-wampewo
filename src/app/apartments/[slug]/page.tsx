@@ -155,7 +155,7 @@ export default async function ApartmentPage({ params }: Props) {
                   <span className="text-brand-bronze-ink">✓</span> Fully Equipped Kitchen
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-brand-bronze-ink">✓</span> Dishwasher & Oven
+                  <span className="text-brand-bronze-ink">✓</span> Fully Equipped Kitchen
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-brand-bronze-ink">✓</span> Microwave & Fridge

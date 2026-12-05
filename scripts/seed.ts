@@ -166,7 +166,7 @@ async function main() {
       maxAdults: rt.maxAdults, maxChildren: rt.maxChildren, maxOccupancy: rt.maxOccupancy,
       sizeSqm: null,                         // not published
       bedConfiguration: 'bedConfiguration' in rt ? rt.bedConfiguration ?? null : null,
-      kitchenDetails: 'Fully equipped kitchen with fridge, microwave, oven, kettle, toaster and dishwasher.',
+      kitchenDetails: 'Fully equipped kitchen with fridge, microwave, oven, kettle and toaster.',
       bathroomDetails: null,
       livingDetails: null,
       accessibilityNotes: null,              // requires a physical survey

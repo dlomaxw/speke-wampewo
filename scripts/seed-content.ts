@@ -210,7 +210,7 @@ export const ROOM_TYPES = [
       'One bedroom, a flat-screen TV with satellite channels and a fully equipped kitchen.',
     description:
       'The One Bedroom Deluxe Apartment features one bedroom, a flat-screen TV with satellite '
-      + 'channels and a fully equipped kitchen that provides guests with a dishwasher, fridge, '
+      + 'channels and a fully equipped kitchen that provides guests with a fridge, '
       + 'microwave, oven, kettle and toaster. It is a self-catering apartment suited to single '
       + 'travellers and couples on both short and extended stays.',
     heroImage: '/media/one-bedroom-deluxe-apartment.jpg',
@@ -236,7 +236,7 @@ export const ROOM_TYPES = [
       'A larger one bedroom apartment with satellite television and a full kitchen.',
     description:
       'The One Bedroom Superior Apartment features one bedroom, a flat-screen TV with satellite '
-      + 'channels and a fully equipped kitchen that provides guests with a dishwasher, fridge, '
+      + 'channels and a fully equipped kitchen that provides guests with a fridge, '
       + 'microwave, oven, kettle and toaster. It offers more space than the Deluxe and suits '
       + 'guests staying for longer periods.',
     heroImage: '/media/one-bedroom-superior-apartment.jpg',
@@ -261,7 +261,7 @@ export const ROOM_TYPES = [
     shortDescription:
       'Two bedrooms with a full kitchen and a fully equipped private living space.',
     description:
-      'Featuring a full kitchen with a microwave, oven, kettle, toaster, dishwasher and a fridge, '
+      'Featuring a full kitchen with a microwave, oven, kettle, toaster and a fridge, '
       + 'the Two Bedroom Deluxe Apartment offers a fully equipped private living and dining area '
       + 'alongside two bedrooms. It suits families and colleagues sharing an apartment.',
     heroImage: '/media/two-bedroom-deluxe-apartment.jpg',
@@ -283,7 +283,7 @@ export const ROOM_TYPES = [
     shortDescription:
       'A larger two bedroom apartment with a full kitchen and private living space.',
     description:
-      'Featuring a full kitchen with a microwave, oven, kettle, toaster, dishwasher and a fridge, '
+      'Featuring a full kitchen with a microwave, oven, kettle, toaster and a fridge, '
       + 'the Two Bedroom Superior Apartment provides a fully equipped private living area with a '
       + 'balcony. It is the larger of the two-bedroom categories.',
     heroImage: '/media/two-bedroom-superior-apartment.jpg',
@@ -455,7 +455,7 @@ export const FAQS = [
     question: 'Do the apartments have kitchens?',
     answer:
       'Yes. Every apartment is self-catering with a fully equipped kitchen including a fridge, '
-      + 'microwave, oven, kettle, toaster and dishwasher.',
+      + 'microwave, oven, kettle and toaster.',
     category: 'apartments', published: true, verification: 'verified',
   },
   {

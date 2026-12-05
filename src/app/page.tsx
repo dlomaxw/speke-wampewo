@@ -70,7 +70,7 @@ export default async function HomePage() {
   const amenities = [
     { name: '24/7 Security & CCTV', desc: 'Secure gated perimeter with round-the-clock patrol' },
     { name: 'High-Speed Wi-Fi', desc: 'Dedicated high-bandwidth fibre in every apartment' },
-    { name: 'Fully Equipped Kitchen', desc: 'Oven, dishwasher, fridge, microwave & cookware' },
+    { name: 'Fully Equipped Kitchen', desc: 'Oven, fridge, microwave & cookware' },
     { name: '100% Power Backup', desc: 'Automatic generator coverage for uninterrupted comfort' },
     { name: 'Private Balconies', desc: 'Scenic perspectives overlooking Kampala and Kololo' },
     { name: 'Ample Secure Parking', desc: 'Basement and surface parking for residents and guests' },
