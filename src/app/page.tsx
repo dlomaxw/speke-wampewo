@@ -137,7 +137,11 @@ export default async function HomePage() {
           film has its own titles burned in. Anyone on reduced motion, Save-Data
           or a refused autoplay gets the photographs instead. Height is set here
           because there is no content inside to size it. */}
-      <section className="relative h-[62vh] min-h-[460px] max-h-[760px] overflow-hidden">
+      {/* On a phone the hero is the film's own 16:9, so the whole frame shows.
+          A tall portrait box would crop it to the middle 42% and cut off both
+          the burned-in titles and the logo in the corner. From sm up there is
+          width to spare, so it goes back to a cinematic crop. */}
+      <section className="relative aspect-video sm:aspect-auto sm:h-[62vh] sm:min-h-[460px] sm:max-h-[760px] overflow-hidden">
         {/* The visible headline is gone, but the page still needs one h1 for
             search engines and screen readers. */}
         <h1 className="sr-only">
