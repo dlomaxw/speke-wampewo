@@ -416,7 +416,7 @@ export default async function HomePage() {
       <section id="reviews" className="py-20 bg-surface-page border-y border-hairline/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="What guests say" subtitle="Reviews are published, not collected here" />
-          <div className="mt-8 max-w-xl">
+          <div className="mt-8 max-w-xl mx-auto">
             <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">
                 <Icon name="tripadvisor" size="1.15em" />

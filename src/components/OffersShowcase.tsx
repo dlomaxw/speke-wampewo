@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import SectionHeading from '@/components/SectionHeading';
+import CardSlider from '@/components/CardSlider';
+import { SLIDER_CARD } from '@/lib/slider';
 import { CONTACTS, type ContactKey } from '@/lib/contacts';
 
 /**
@@ -75,27 +77,38 @@ export default function OffersShowcase({ offers }: Props) {
           ))}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {shown.map((o) => (
-            <figure
-              key={o.slug}
-              className="rounded-md overflow-hidden border border-hairline bg-surface-raised"
-            >
+        {/* A slider rather than a grid: La Cabana alone runs to eight offers,
+            and a grid of eight pushes everything below it off the page. The
+            track is scroll-snapped, so swipe and trackpad work natively and
+            the arrows are an extra for pointer users. */}
+        <div className="mt-8">
+          <CardSlider
+            key={active}
+            count={shown.length}
+            perView={3}
+            hint="Swipe for more offers"
+          >
+            {shown.map((o) => (
+              <figure
+                key={o.slug}
+                className={`${SLIDER_CARD} rounded-md overflow-hidden border border-hairline bg-surface-raised`}
+              >
               {/* The artwork is square and carries all the detail, so it is
                   shown whole rather than cropped to a banner. */}
-              <Image
-                src={o.image}
-                alt={`${o.title} — promotional details including dates, prices and booking number`}
-                width={900}
-                height={900}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="w-full h-auto"
-              />
-              <figcaption className="p-4 border-t border-hairline">
-                <h3 className="font-serif text-base text-ink-primary">{o.title}</h3>
-              </figcaption>
-            </figure>
-          ))}
+                <Image
+                  src={o.image}
+                  alt={`${o.title} — promotional details including dates, prices and booking number`}
+                  width={900}
+                  height={900}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="w-full h-auto"
+                />
+                <figcaption className="p-4 border-t border-hairline">
+                  <h3 className="font-serif text-base text-ink-primary">{o.title}</h3>
+                </figcaption>
+              </figure>
+            ))}
+          </CardSlider>
         </div>
 
         <p className="mt-8 text-xs text-ink-muted max-w-2xl leading-relaxed">
