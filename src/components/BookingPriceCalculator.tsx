@@ -211,7 +211,7 @@ export default function BookingPriceCalculator({
         </a>
 
         <a
-          href={isValid ? `https://wa.me/256200555000?text=${encodeURIComponent(whatsappMessage)}` : '#'}
+          href={isValid ? `https://wa.me/256702711009?text=${encodeURIComponent(whatsappMessage)}` : '#'}
           target={isValid ? '_blank' : undefined}
           rel="noopener noreferrer"
           className={`w-full bg-brand-bronze-deep hover:bg-brand-bronze-ink text-ink-on-scrim font-bold text-xs uppercase tracking-wider py-3 rounded-md text-center block transition-all shadow ${
@@ -231,8 +231,8 @@ export default function BookingPriceCalculator({
 
       <div className="text-[11px] text-ink-muted text-center">
         Need assistance or special requests? Call{' '}
-        <a href="tel:+256200555000" className="text-brand-bronze-ink underline">
-          +256 200 555 000
+        <a href="tel:+256702711009" className="text-brand-bronze-ink underline">
+          +256 702 711 009
         </a>
       </div>
     </div>

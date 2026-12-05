@@ -285,10 +285,10 @@ export default function ContactPage() {
                   <div className="text-ink-muted mt-0.5">Availability, quotes, and check-in</div>
                   <div className="mt-2 space-y-1">
                     <a
-                      href="tel:+256200555000"
+                      href="tel:+256702711009"
                       className="text-brand-bronze-ink block hover:underline font-mono"
                     >
-                      📞 +256 200 555 000
+                      📞 +256 702 711 009
                     </a>
                     <a
                       href="mailto:reservations@spekeapartments.com"
@@ -317,10 +317,10 @@ export default function ContactPage() {
                   <div className="text-ink-muted mt-0.5">Table bookings and apartment room service</div>
                   <div className="mt-2">
                     <a
-                      href="tel:+256702711009"
+                      href="tel:+256702711152"
                       className="text-brand-bronze-ink block hover:underline font-mono"
                     >
-                      📞 +256 702 711 009
+                      📞 +256 702 711 152
                     </a>
                   </div>
                 </div>
@@ -330,10 +330,10 @@ export default function ContactPage() {
                   <div className="text-ink-muted mt-0.5">Spa therapies and salon appointments</div>
                   <div className="mt-2 space-y-1">
                     <a
-                      href="tel:+256702711056"
+                      href="tel:+256702711087"
                       className="text-brand-bronze-ink block hover:underline font-mono"
                     >
-                      📞 +256 702 711 056
+                      📞 +256 702 711 087
                     </a>
                     <a
                       href="mailto:calabash@spekeapartments.com"

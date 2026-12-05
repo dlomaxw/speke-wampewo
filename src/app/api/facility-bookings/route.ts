@@ -53,15 +53,15 @@ export async function POST(req: Request) {
 
     if (facilityType === 'dining') {
       departmentKey = 'dining';
-      deskPhone = '+256702711009';
+      deskPhone = '+256702711152';
       title = 'La Cabana Table Reservation';
     } else if (facilityType === 'spa') {
       departmentKey = 'spa';
-      deskPhone = '+256702711056';
+      deskPhone = '+256702711087';
       title = 'Calabash Spa & Hammam Appointment';
     } else if (facilityType === 'pool') {
       departmentKey = 'front_office';
-      deskPhone = '+256200555000';
+      deskPhone = '+256702711009';
       title = 'Heated Swimming Pool Day Pass';
     } else if (facilityType === 'gym') {
       departmentKey = 'front_office';

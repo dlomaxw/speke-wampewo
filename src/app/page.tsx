@@ -115,13 +115,13 @@ export default async function HomePage() {
         </div>
         <div className="flex items-center gap-4 mt-1 sm:mt-0">
           <a
-            href="tel:+256200555000"
+            href="tel:+256702711009"
             className="hover:text-brand-bronze-ink transition-colors flex items-center gap-1"
           >
-            <span>📞</span> +256 200 555 000
+            <span>📞</span> +256 702 711 009
           </a>
           <a
-            href="https://wa.me/256200555000"
+            href="https://wa.me/256702711009"
             target="_blank"
             rel="noopener noreferrer"
             className="text-brand-bronze-ink hover:text-brand-bronze-deep font-medium flex items-center gap-1"
@@ -234,7 +234,7 @@ export default async function HomePage() {
                       Details
                     </Link>
                     <a
-                      href={`https://wa.me/256200555000?text=Hello%20Speke%20Apartments%20Wampewo,%20I%20would%20like%20to%20enquire%20about%20the%20${encodeURIComponent(apt.name)}`}
+                      href={`https://wa.me/256702711009?text=Hello%20Speke%20Apartments%20Wampewo,%20I%20would%20like%20to%20enquire%20about%20the%20${encodeURIComponent(apt.name)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs font-semibold uppercase tracking-wider text-brand-bronze-ink hover:text-ink-primary transition-colors flex items-center gap-1"
@@ -465,10 +465,10 @@ export default async function HomePage() {
                 <p className="text-xs text-ink-muted mt-1">Available 24/7 for booking inquiries</p>
               </div>
               <a
-                href="tel:+256200555000"
+                href="tel:+256702711009"
                 className="mt-4 text-xs font-bold text-brand-bronze-ink hover:underline"
               >
-                +256 200 555 000
+                +256 702 711 009
               </a>
             </div>
 
@@ -479,7 +479,7 @@ export default async function HomePage() {
                 <p className="text-xs text-ink-muted mt-1">Direct chat with our front desk team</p>
               </div>
               <a
-                href="https://wa.me/256200555000?text=Hello,%20I%20am%20interested%20in%20staying%20at%20Speke%20Apartments%20Wampewo"
+                href="https://wa.me/256702711009?text=Hello,%20I%20am%20interested%20in%20staying%20at%20Speke%20Apartments%20Wampewo"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-block text-center py-2 px-3 rounded-md bg-brand-bronze-deep hover:bg-brand-bronze-ink text-ink-on-scrim text-xs font-bold transition-colors"

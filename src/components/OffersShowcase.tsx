@@ -151,7 +151,7 @@ const TABS = [
   { id: 'fitness', label: 'Fitness' },
 ] as const;
 
-const DESK = '256200555000';
+const DESK = '256702711009';
 
 function waHref(message: string) {
   return `https://wa.me/${DESK}?text=${encodeURIComponent(message)}`;

@@ -17,7 +17,7 @@ import { clickToChatUrl, CHAT_MESSAGES } from '@/lib/whatsapp';
  */
 
 /** Front desk. The same number the header's WhatsApp Desk link uses. */
-const DESK_PHONE = '+256200555000';
+const DESK_PHONE = '+256702711009';
 
 export default function WhatsAppButton() {
   return (

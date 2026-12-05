@@ -355,12 +355,12 @@ function StaffPortalContent() {
                 </div>
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://wa.me/256200555000"
+                    href="https://wa.me/256702711009"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-blue-600 hover:bg-blue-500 text-ink-on-scrim text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5"
                   >
-                    <span>💬</span> Desk WhatsApp (+256 200 555 000)
+                    <span>💬</span> Desk WhatsApp (+256 702 711 009)
                   </a>
                   <Link
                     href="/#suites"
@@ -413,12 +413,12 @@ function StaffPortalContent() {
                 </div>
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://wa.me/256702711009"
+                    href="https://wa.me/256702711152"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-amber-700 hover:bg-amber-600 text-ink-on-scrim text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5"
                   >
-                    <span>💬</span> Restaurant WhatsApp (+256 702 711 009)
+                    <span>💬</span> Restaurant WhatsApp (+256 702 711 152)
                   </a>
                   <Link
                     href="/facilities/dining"
@@ -471,12 +471,12 @@ function StaffPortalContent() {
                 </div>
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://wa.me/256702711056"
+                    href="https://wa.me/256702711087"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-emerald-700 hover:bg-emerald-600 text-ink-on-scrim text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5"
                   >
-                    <span>💬</span> Spa Desk WhatsApp (+256 702 711 056)
+                    <span>💬</span> Spa Desk WhatsApp (+256 702 711 087)
                   </a>
                   <Link
                     href="/facilities/spa"

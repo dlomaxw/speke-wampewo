@@ -398,7 +398,7 @@ export default function PoolBookingPage() {
 
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/256200555000?text=Hello%20Speke%20Apartments%20Wampewo,%20I%20would%20like%20to%20reserve%20a%20Heated%20Swimming%20Pool%20Day%20Pass%20for%20${date}.%20Guests:%20${adults}%20Adults,%20${children}%20Children.`}
+                  href={`https://wa.me/256702711009?text=Hello%20Speke%20Apartments%20Wampewo,%20I%20would%20like%20to%20reserve%20a%20Heated%20Swimming%20Pool%20Day%20Pass%20for%20${date}.%20Guests:%20${adults}%20Adults,%20${children}%20Children.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-700 hover:bg-emerald-600 text-ink-on-scrim font-bold text-xs uppercase tracking-wider py-2.5 rounded text-center block transition-all shadow"
