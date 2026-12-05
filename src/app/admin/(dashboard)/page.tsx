@@ -18,6 +18,18 @@ export default async function AdminHome() {
 
   const areas = [
     {
+      href: '/admin/bookings',
+      title: 'Bookings',
+      body: 'Every request and reservation, their money and their history.',
+      allowed: can(user.role, 'bookings.view'),
+    },
+    {
+      href: '/admin/content',
+      title: 'Content',
+      body: 'Apartments, offers, FAQs, contacts and the gallery.',
+      allowed: can(user.role, 'content.view'),
+    },
+    {
       href: '/admin/crm',
       title: 'Enquiries',
       body: 'Guest enquiries and the sales pipeline across every department.',

@@ -31,6 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const nav = [
     { href: '/admin', label: 'Overview', allowed: true },
+    { href: '/admin/bookings', label: 'Bookings', allowed: can(user.role, 'bookings.view') },
     { href: '/admin/content', label: 'Content', allowed: can(user.role, 'content.view') },
     { href: '/admin/crm', label: 'Enquiries', allowed: can(user.role, 'crm.view') },
     { href: '/admin/users', label: 'Users', allowed: can(user.role, 'users.manage') },
