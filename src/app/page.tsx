@@ -411,7 +411,7 @@ export default async function HomePage() {
       <section id="reviews" className="py-20 bg-surface-page border-y border-hairline/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="What guests say" subtitle="Reviews are published, not collected here" />
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mt-8 max-w-xl">
             <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">
                 <Icon name="tripadvisor" size="1.15em" />
@@ -430,21 +430,6 @@ export default async function HomePage() {
               >
                 Read the reviews on Tripadvisor
               </a>
-            </article>
-            <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
-              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">
-                <Icon name="tripadvisor" size="1.15em" />
-                Tripadvisor
-              </span>
-              <h3 className="font-serif text-xl text-ink-primary">The apartments</h3>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                There is no Tripadvisor listing for the apartments themselves yet — only the
-                restaurant. When there is one, it goes here alongside La Cabana.
-              </p>
-              <p className="mt-auto text-[11px] text-ink-muted">
-                No rating or review count is printed here: those belong to Tripadvisor and go stale
-                the moment they are copied.
-              </p>
             </article>
           </div>
         </div>

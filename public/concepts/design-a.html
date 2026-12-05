@@ -328,8 +328,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
 
 /* ── Reviews ──────────────────────────────────────────────────────────── */
 .reviews { padding-block: clamp(44px, 6vw, 80px); }
-.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.5vw, 30px); margin-top: 26px; }
-@media (max-width: 860px) { .review-grid { grid-template-columns: 1fr; } }
+.review-grid { display: grid; grid-template-columns: minmax(0, 34rem); margin-top: 26px; }
 .review-card { border: 1px solid var(--rule); background: var(--paper-raised); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 .review-card h3 { font-size: 21px; }
 .review-card p { font-size: 14.5px; color: var(--ink-soft); }
@@ -665,16 +664,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
         </p>
         <a class="btn btn-solid" href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener">Read the reviews on Tripadvisor</a>
       </article>
-      <article class="review-card">
-        <span class="ta-mark"><svg class="ic" aria-hidden="true"><use href="#i-tripadvisor"/></svg>Tripadvisor</span>
-        <h3>The apartments</h3>
-        <p>
-          We have no Tripadvisor listing for the apartments themselves — only the
-          restaurant. Send the link and it goes here, alongside La Cabana.
-        </p>
-        <p><span class="flag">Apartments listing awaiting confirmation</span></p>
-      </article>
-    </div>
+      </div>
     <p style="margin-top:16px;font-size:12.5px;max-width:62ch" class="eyebrow">
       No rating or review count is printed here. Those belong to Tripadvisor and go stale
       the moment they are copied — the official Tripadvisor widget can be embedded instead
