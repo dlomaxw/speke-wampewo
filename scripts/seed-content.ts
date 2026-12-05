@@ -30,7 +30,7 @@
  * production. Retire this once the dashboard can edit content: from then on
  * the database is authoritative and re-seeding would overwrite real edits.
  */
-export const CONTENT_VERSION = '2026-12-05.3';
+export const CONTENT_VERSION = '2026-12-05.4';
 
 export const SOURCE = 'https://www.spekeapartments.com/wampewo/ (captured 2026-09-13)';
 

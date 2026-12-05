@@ -303,6 +303,17 @@ async function main() {
 
   // Current promotions. Published: the artwork carries its own dates, prices
   // and booking number, so there is nothing unresolved to withhold.
+  // Offer artwork belongs in the media library too, so the dashboard's image
+  // picker can offer it.
+  for (const o of PROMOTIONS) {
+    await upsert(db, s.mediaAssets as never, s.mediaAssets.id as never, `media_${o.slug}`, {
+      url: o.image, filename: o.image.split('/').pop() ?? o.slug,
+      alt: `${o.title} — promotional artwork`, mimeType: 'image/jpeg',
+      bytes: null, width: null, height: null,
+      category: 'offers', sourceUrl: null, uploadedBy: 'seed',
+    });
+  }
+
   for (const [i, o] of PROMOTIONS.entries()) {
     await upsert(db, s.offers as never, s.offers.id as never, `promo_${o.slug}`, {
       slug: o.slug, title: o.title, category: o.category,

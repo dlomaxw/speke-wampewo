@@ -14,9 +14,9 @@
  * CONTENT_VERSION. Without that second case a content correction could never
  * reach a database that had already been populated.
  *
- * This is safe only while nothing else writes content. Once the dashboard can
- * edit it, the database becomes authoritative and this must be retired, or a
- * deploy would overwrite real edits.
+ * The first content edit made in the dashboard sets `content_locked`, after
+ * which this never re-seeds again: from that point the database is
+ * authoritative and a deploy must not overwrite what staff have written.
  *
  * Without DATABASE_URL it does nothing and exits cleanly, so a local build or
  * a CI run with no database still works.
@@ -63,6 +63,14 @@ async function main() {
     // populated, or a fix like "the apartments have no dishwasher" never
     // leaves the repository.
     if (!empty) {
+      // Once a person has edited content in the dashboard, the database is
+      // authoritative and re-seeding would overwrite their work.
+      const locked = await client`select 1 from settings where key = 'content_locked'`;
+      if (locked.length > 0) {
+        console.log('[migrate-deploy] Content edited in the dashboard; never re-seeding.');
+        return;
+      }
+
       const rows = await client`select value from settings where key = 'content_version'`;
       const stored = rows[0]?.value ?? null;
       if (stored !== CONTENT_VERSION) {
