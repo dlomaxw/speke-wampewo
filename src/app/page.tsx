@@ -35,7 +35,7 @@ export default async function HomePage() {
       image: '/media/facility-swimming-pool.jpg',
       desc: 'Year-round heated outdoor pool surrounded by sun loungers and cabana service.',
       href: '/facilities/pool',
-      priceBadge: 'Day Pass from $10',
+      priceBadge: null,
       actionText: 'Book Pool Pass',
     },
     {
@@ -44,7 +44,7 @@ export default async function HomePage() {
       image: '/media/facility-spa.jpg',
       desc: 'Full-service spa treatments, relaxation therapies, hair salon, and authentic Turkish hammam.',
       href: '/facilities/spa',
-      priceBadge: 'Treatments from $30',
+      priceBadge: null,
       actionText: 'Book Appointment',
     },
     {
@@ -53,7 +53,7 @@ export default async function HomePage() {
       image: '/media/facility-gym-club.jpg',
       desc: 'Top-tier cardio equipment, free weights, personal training, and dedicated fitness studios.',
       href: '/facilities/gym',
-      priceBadge: 'Day Pass from $15',
+      priceBadge: null,
       actionText: 'Book Gym Pass',
     },
     {
@@ -62,7 +62,7 @@ export default async function HomePage() {
       image: '/media/dining-01.jpg',
       desc: 'Exquisite multi-cuisine dining, signature steaks, cocktails, and seamless apartment room service.',
       href: '/facilities/dining',
-      priceBadge: 'Table Reservations',
+      priceBadge: 'Table reservations',
       actionText: 'Reserve Table',
     },
   ];
@@ -76,7 +76,29 @@ export default async function HomePage() {
     { name: 'Ample Secure Parking', desc: 'Basement and surface parking for residents and guests' },
     { name: 'Daily Housekeeping', desc: 'Impeccable hotel-standard linen and cleaning care' },
     { name: 'Concierge & Transport', desc: 'Airport transfers and executive chauffeur assistance' },
+    { name: 'Sauna', desc: 'Dry heat room within the wellness floor' },
+    { name: 'Steam Room', desc: 'Steam bathing alongside the Turkish hammam' },
   ];
+
+  // Distances the property publishes. Nothing here is estimated.
+  const nearby = [
+    { place: 'Uganda Golf Club', detail: 'Under 5 minutes by car' },
+    { place: 'Acacia Mall', detail: 'Under 10 minutes by car' },
+    { place: 'Central Business District', detail: '1 km, about 10 minutes' },
+    { place: 'Kabira Country Club', detail: 'About 10 minutes by car' },
+    { place: 'Entebbe International Airport', detail: '40 km, about an hour' },
+  ];
+
+  // Taken from the property's own site, not searched for.
+  const social = [
+    { name: 'Facebook', href: 'https://www.facebook.com/spekeapartmentswampewo/' },
+    { name: 'Instagram', href: 'https://instagram.com/speke_apartments_wampewo/' },
+    { name: 'X', href: 'https://twitter.com/spekeapartment/' },
+    { name: 'WhatsApp channel', href: 'https://whatsapp.com/channel/0029VaoHjDQHFxP2ktAzjO39' },
+  ];
+
+  const TRIPADVISOR_LA_CABANA =
+    'https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html';
 
   return (
     <div className="min-h-screen bg-surface-page text-ink-primary flex flex-col font-sans">
@@ -249,9 +271,11 @@ export default async function HomePage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-surface-raised via-transparent to-transparent" />
-                    <div className="absolute top-3 right-3 bg-surface-page/85 backdrop-blur-md border border-brand-antique/40 px-2.5 py-1 rounded-full text-[10px] font-semibold text-brand-bronze-ink shadow">
-                      {fac.priceBadge}
-                    </div>
+                    {fac.priceBadge ? (
+                      <div className="absolute top-3 right-3 bg-surface-page/85 backdrop-blur-md border border-brand-antique/40 px-2.5 py-1 rounded-full text-[10px] font-semibold text-brand-bronze-ink shadow">
+                        {fac.priceBadge}
+                      </div>
+                    ) : null}
                   </Link>
                   <div className="p-5 pb-2">
                     <span className="text-[10px] text-brand-bronze-ink uppercase tracking-wider font-semibold">
@@ -357,9 +381,68 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+      
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div className="rounded-md overflow-hidden border border-hairline">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.755876645668!2d32.593415714753235!3d0.32055749976612713!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb9115376da3%3A0xab5a5b4eaeedbad4!2sSpeke+Apartments!5e0!3m2!1sen!2sug!4v1541995940487"
+              title="Map showing Speke Apartments Wampewo on Wampewo Avenue, Kololo, Kampala"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-[300px] border-0 block"
+            />
+          </div>
+          <div>
+            <h3 className="font-serif text-lg text-ink-primary">Nearby</h3>
+            <ul className="mt-4 divide-y divide-hairline border border-hairline rounded-md overflow-hidden">
+              {nearby.map((n) => (
+                <li key={n.place} className="flex items-baseline justify-between gap-4 px-4 py-3 bg-surface-raised">
+                  <span className="text-sm text-ink-primary">{n.place}</span>
+                  <span className="text-[11px] text-ink-muted whitespace-nowrap">{n.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* Direct Contact & Enquiry Section */}
+      <section id="reviews" className="py-20 bg-surface-page border-y border-hairline/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="What guests say" subtitle="Reviews are published, not collected here" />
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">Tripadvisor</span>
+              <h3 className="font-serif text-xl text-ink-primary">La Cabana Restaurant</h3>
+              <p className="text-sm text-ink-secondary leading-relaxed">
+                The restaurant at Speke Apartments Wampewo has its own Tripadvisor page. Ratings and
+                reviews are shown there, by Tripadvisor, rather than reproduced here.
+              </p>
+              <a
+                href={TRIPADVISOR_LA_CABANA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto self-start text-xs font-semibold text-brand-bronze-ink border-b border-brand-antique pb-0.5"
+              >
+                Read the reviews on Tripadvisor
+              </a>
+            </article>
+            <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">Tripadvisor</span>
+              <h3 className="font-serif text-xl text-ink-primary">The apartments</h3>
+              <p className="text-sm text-ink-secondary leading-relaxed">
+                There is no Tripadvisor listing for the apartments themselves yet — only the
+                restaurant. When there is one, it goes here alongside La Cabana.
+              </p>
+              <p className="mt-auto text-[11px] text-ink-muted">
+                No rating or review count is printed here: those belong to Tripadvisor and go stale
+                the moment they are copied.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="py-20 bg-surface-page border-t border-hairline">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <SectionHeading title="Plan Your Stay With Us" subtitle="Direct concierge desk">
@@ -417,7 +500,7 @@ export default async function HomePage() {
 
       {/* Footer */}
       <footer className="mt-auto bg-surface-page border-t border-hairline/80 text-ink-muted text-xs py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
           <div>
             <span className="font-serif font-bold text-brand-bronze-ink text-sm uppercase tracking-wider block mb-2">
               Speke Apartments Wampewo
@@ -433,11 +516,42 @@ export default async function HomePage() {
               Accommodation
             </h5>
             <ul className="space-y-1.5 text-ink-muted text-[11px]">
-              <li>One Bedroom Deluxe ($180)</li>
-              <li>One Bedroom Superior ($236)</li>
-              <li>Two Bedroom Deluxe ($290)</li>
-              <li>Two Bedroom Superior ($340)</li>
-              <li>Three Bedroom Penthouse ($480)</li>
+              {apartments.map((a) => (
+                <li key={a.slug}>
+                  {a.name}
+                  {a.price == null ? '' : ` (USD ${a.price})`}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-semibold text-ink-secondary text-xs uppercase tracking-wider mb-3">
+              Follow
+            </h5>
+            <ul className="space-y-1.5 text-ink-muted text-[11px]">
+              {social.map((l) => (
+                <li key={l.name}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-brand-bronze-ink transition-colors"
+                  >
+                    {l.name}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={TRIPADVISOR_LA_CABANA}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brand-bronze-ink transition-colors"
+                >
+                  La Cabana on Tripadvisor
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -450,6 +564,7 @@ export default async function HomePage() {
               <li>Calabash Spa & Turkish Hammam</li>
               <li>Health Club & Fitness Centre</li>
               <li>Heated Swimming Pool</li>
+              <li>Sauna &amp; Steam Room</li>
             </ul>
           </div>
 
