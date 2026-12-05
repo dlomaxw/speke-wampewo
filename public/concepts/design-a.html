@@ -325,6 +325,19 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
 
+/* ── Reviews ──────────────────────────────────────────────────────────── */
+.reviews { padding-block: clamp(44px, 6vw, 80px); }
+.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.5vw, 30px); margin-top: 26px; }
+@media (max-width: 860px) { .review-grid { grid-template-columns: 1fr; } }
+.review-card { border: 1px solid var(--rule); background: var(--paper-raised); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.review-card h3 { font-size: 21px; }
+.review-card p { font-size: 14.5px; color: var(--ink-soft); }
+.ta-mark { display: inline-flex; align-items: center; gap: 9px; font-family: var(--body); font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.ta-dots { display: inline-flex; gap: 3px; }
+.ta-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: block; }
+.ta-dots i:last-child { background: transparent; box-shadow: inset 0 0 0 1.5px var(--gold); }
+.review-card .btn { align-self: flex-start; margin-top: auto; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -373,6 +386,7 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
       <a href="#terms">Long stays</a>
       <a href="#dining">La Cabana</a>
       <a href="#facilities">Wellness &amp; spa</a>
+      <a href="#reviews">Reviews</a>
       <a href="#position">Location</a>
       <a href="#departments">Contact</a>
     </nav>
@@ -627,6 +641,39 @@ details p { padding: 0 2px 16px; font-size: 14.5px; color: var(--ink-soft); max-
         </div>
       </div>
     </div>
+  </section>
+
+
+  <section class="reviews wrap" id="reviews">
+    <div class="section-head">
+      <h2>What guests say</h2>
+      <p class="eyebrow">Reviews are published, not collected here</p>
+    </div>
+    <div class="review-grid">
+      <article class="review-card">
+        <span class="ta-mark"><span class="ta-dots"><i></i><i></i><i></i><i></i><i></i></span>Tripadvisor</span>
+        <h3>La Cabana Restaurant</h3>
+        <p>
+          The restaurant at Speke Apartments Wampewo has its own Tripadvisor page.
+          Ratings and reviews are shown there, by Tripadvisor, rather than reproduced here.
+        </p>
+        <a class="btn btn-solid" href="https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html" target="_blank" rel="noopener">Read the reviews on Tripadvisor</a>
+      </article>
+      <article class="review-card">
+        <span class="ta-mark"><span class="ta-dots"><i></i><i></i><i></i><i></i><i></i></span>Tripadvisor</span>
+        <h3>The apartments</h3>
+        <p>
+          We have no Tripadvisor listing for the apartments themselves — only the
+          restaurant. Send the link and it goes here, alongside La Cabana.
+        </p>
+        <p><span class="flag">Apartments listing awaiting confirmation</span></p>
+      </article>
+    </div>
+    <p style="margin-top:16px;font-size:12.5px;max-width:62ch" class="eyebrow">
+      No rating or review count is printed here. Those belong to Tripadvisor and go stale
+      the moment they are copied — the official Tripadvisor widget can be embedded instead
+      once the apartments have a listing.
+    </p>
   </section>
 
   <section class="position" id="position">
