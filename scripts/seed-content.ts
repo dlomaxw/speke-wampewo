@@ -30,7 +30,7 @@
  * production. Retire this once the dashboard can edit content: from then on
  * the database is authoritative and re-seeding would overwrite real edits.
  */
-export const CONTENT_VERSION = '2026-12-05.2';
+export const CONTENT_VERSION = '2026-12-05.3';
 
 export const SOURCE = 'https://www.spekeapartments.com/wampewo/ (captured 2026-09-13)';
 
@@ -626,6 +626,179 @@ export const EXTRAS = [
  * terms for any of them, so no offer is seeded as published — the brief
  * requires offers to carry validity dates.
  */
+/**
+ * Current promotions, as the property publishes them.
+ *
+ * The property markets these as finished artwork, and each piece carries its
+ * own dates, prices, inclusions and booking number. We show the artwork rather
+ * than retyping it: retyping invents a second version that goes stale the week
+ * an offer changes, and these are commercial terms.
+ *
+ * Category comes from the property's own evidence — the Accommodation and
+ * Health Club tabs on its offers section, and the brand lock-up printed on
+ * each piece.
+ *
+ * Captured 5 December 2026. Offers are dated artwork: review them when the
+ * season turns, and take down anything expired.
+ */
+export const PROMOTIONS = [
+  {
+    slug: 'christmas-eve',
+    title: "Christmas Eve \u2014 Brazilian Nights",
+    category: 'dining',
+    image: '/media/offers/christmas-eve.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'boxing-day-special',
+    title: "Boxing Day Special",
+    category: 'dining',
+    image: '/media/offers/boxing-day-special.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'grand-christmas-craving',
+    title: "Grand Christmas Craving",
+    category: 'dining',
+    image: '/media/offers/grand-christmas-craving.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'happy-hour',
+    title: "Happy Hour",
+    category: 'dining',
+    image: '/media/offers/happy-hour.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'savor-a-steak',
+    title: "Savor a Steak",
+    category: 'dining',
+    image: '/media/offers/savor-a-steak.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'sizzle-and-sip',
+    title: "Sizzle and Sip",
+    category: 'dining',
+    image: '/media/offers/sizzle-and-sip.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'kids-lunch-combo',
+    title: "Kids Lunch Combo",
+    category: 'dining',
+    image: '/media/offers/kids-lunch-combo.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'the-hard-work-is-over',
+    title: "The Hard Work Is Over",
+    category: 'dining',
+    image: '/media/offers/the-hard-work-is-over.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'your-moments-our-space',
+    title: "Your Moments, Our Space \u2014 La Cabana Terrace",
+    category: 'events',
+    image: '/media/offers/your-moments-our-space.jpg',
+    departmentKey: 'dining',
+  },
+  {
+    slug: 'the-festival-escape',
+    title: "The Festival Escape",
+    category: 'accommodation',
+    image: '/media/offers/the-festival-escape.jpg',
+    departmentKey: 'reservations',
+  },
+  {
+    slug: 'countdown-to-comfort',
+    title: "Countdown to Comfort",
+    category: 'accommodation',
+    image: '/media/offers/countdown-to-comfort.jpg',
+    departmentKey: 'reservations',
+  },
+  {
+    slug: 'merry-moments-getaway',
+    title: "Merry Moments Getaway",
+    category: 'accommodation',
+    image: '/media/offers/merry-moments-getaway.jpg',
+    departmentKey: 'reservations',
+  },
+  {
+    slug: 'season-of-glow',
+    title: "Season of Glow, Peace & Indulgence",
+    category: 'spa',
+    image: '/media/offers/season-of-glow.jpg',
+    departmentKey: 'spa',
+  },
+  {
+    slug: 'lymphatic-drainage',
+    title: "Lymphatic Drainage Massage",
+    category: 'spa',
+    image: '/media/offers/lymphatic-drainage.jpg',
+    departmentKey: 'spa',
+  },
+  {
+    slug: 'dive-into-warmth',
+    title: "Dive Into Warmth",
+    category: 'health-club',
+    image: '/media/offers/dive-into-warmth.jpg',
+    departmentKey: 'gym',
+  },
+  {
+    slug: 'kids-swimming',
+    title: "Kids Swimming",
+    category: 'health-club',
+    image: '/media/offers/kids-swimming.jpg',
+    departmentKey: 'gym',
+  },
+  {
+    slug: 'fitness-monday',
+    title: "Monday Fitness Classes",
+    category: 'health-club',
+    image: '/media/offers/fitness-monday.jpg',
+    departmentKey: 'gym',
+  },
+  {
+    slug: 'fitness-tuesday',
+    title: "Tuesday Fitness Classes",
+    category: 'health-club',
+    image: '/media/offers/fitness-tuesday.jpg',
+    departmentKey: 'gym',
+  },
+  {
+    slug: 'fitness-wednesday',
+    title: "Wednesday Fitness Classes",
+    category: 'health-club',
+    image: '/media/offers/fitness-wednesday.jpg',
+    departmentKey: 'gym',
+  },
+  {
+    slug: 'fitness-thursday',
+    title: "Thursday Fitness Classes",
+    category: 'health-club',
+    image: '/media/offers/fitness-thursday.jpg',
+    departmentKey: 'gym',
+  },
+  {
+    slug: 'fitness-saturday',
+    title: "Saturday Fitness Classes",
+    category: 'health-club',
+    image: '/media/offers/fitness-saturday.jpg',
+    departmentKey: 'gym',
+  },
+];
+
+export const PROMOTION_CATEGORIES = [
+  { key: 'accommodation', name: 'Accommodation', departmentKey: 'reservations' },
+  { key: 'dining', name: 'La Cabana', departmentKey: 'dining' },
+  { key: 'spa', name: 'Spa & Salon', departmentKey: 'spa' },
+  { key: 'health-club', name: 'Health Club', departmentKey: 'gym' },
+  { key: 'events', name: 'Celebrations', departmentKey: 'dining' },
+];
+
 export const OFFER_CATEGORIES = [
   { key: 'accommodation', name: 'Accommodation' },
   { key: 'dining', name: 'La Cabana' },

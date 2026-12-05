@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { and, asc, eq } from 'drizzle-orm';
 import { getDb } from '@/db';
 import {
-  amenities, departments, distances, faqs, property,
+  amenities, departments, distances, faqs, offers, property,
   roomTypeAmenities, roomTypeImages, roomTypes,
 } from '@/db/schema';
 import { getSettings } from './settings';
@@ -231,3 +231,27 @@ export const getBookingOptions = cache(async (): Promise<BookingOption[]> => {
 });
 
 export { gateOne };
+
+/**
+ * Current promotions, for the offers section. Published rows only, newest
+ * category ordering preserved from the seed.
+ */
+export const getPromotions = cache(async () => {
+  const db = await getDb();
+  const settings = await getSettings();
+  const rows = await db
+    .select()
+    .from(offers)
+    .where(eq(offers.published, true))
+    .orderBy(asc(offers.sortOrder));
+
+  return gate(rows, settings.enforceVerifiedContent)
+    .filter((o) => Boolean(o.image))
+    .map((o) => ({
+      slug: o.slug,
+      title: o.title,
+      category: o.category,
+      image: o.image as string,
+      departmentKey: o.departmentKey ?? 'reservations',
+    }));
+});

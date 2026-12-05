@@ -1,0 +1,170 @@
+[
+  {
+    "category": "dining",
+    "slug": "christmas-eve",
+    "title": "Christmas Eve \u2014 Brazilian Nights",
+    "url": "/media/offers/christmas-eve.jpg",
+    "source": "promotions/Christmas-Eve.png",
+    "bytes": 170070
+  },
+  {
+    "category": "dining",
+    "slug": "boxing-day-special",
+    "title": "Boxing Day Special",
+    "url": "/media/offers/boxing-day-special.jpg",
+    "source": "promotions/Boxing-Day-Special.png",
+    "bytes": 182449
+  },
+  {
+    "category": "dining",
+    "slug": "grand-christmas-craving",
+    "title": "Grand Christmas Craving",
+    "url": "/media/offers/grand-christmas-craving.jpg",
+    "source": "promotions/Grand-Christmas-Craving.png",
+    "bytes": 180034
+  },
+  {
+    "category": "dining",
+    "slug": "happy-hour",
+    "title": "Happy Hour",
+    "url": "/media/offers/happy-hour.jpg",
+    "source": "promotions/Happy-Hour.jpg",
+    "bytes": 109851
+  },
+  {
+    "category": "dining",
+    "slug": "savor-a-steak",
+    "title": "Savor a Steak",
+    "url": "/media/offers/savor-a-steak.jpg",
+    "source": "promotions/Savor-A-Steak.png",
+    "bytes": 139933
+  },
+  {
+    "category": "dining",
+    "slug": "sizzle-and-sip",
+    "title": "Sizzle and Sip",
+    "url": "/media/offers/sizzle-and-sip.jpg",
+    "source": "promotions/Sizzle-And-Sip.jpg",
+    "bytes": 138451
+  },
+  {
+    "category": "dining",
+    "slug": "kids-lunch-combo",
+    "title": "Kids Lunch Combo",
+    "url": "/media/offers/kids-lunch-combo.jpg",
+    "source": "promotions/Kids-Lunch-combo.png",
+    "bytes": 128003
+  },
+  {
+    "category": "dining",
+    "slug": "the-hard-work-is-over",
+    "title": "The Hard Work Is Over",
+    "url": "/media/offers/the-hard-work-is-over.jpg",
+    "source": "promotions/The-Hard-Work-Is-over.jpg",
+    "bytes": 107460
+  },
+  {
+    "category": "events",
+    "slug": "your-moments-our-space",
+    "title": "Your Moments, Our Space \u2014 La Cabana Terrace",
+    "url": "/media/offers/your-moments-our-space.jpg",
+    "source": "promotions/Your-Moments-Our-Space.png",
+    "bytes": 125544
+  },
+  {
+    "category": "accommodation",
+    "slug": "the-festival-escape",
+    "title": "The Festival Escape",
+    "url": "/media/offers/the-festival-escape.jpg",
+    "source": "promotions/The-Festival-Escape.png",
+    "bytes": 154874
+  },
+  {
+    "category": "accommodation",
+    "slug": "countdown-to-comfort",
+    "title": "Countdown to Comfort",
+    "url": "/media/offers/countdown-to-comfort.jpg",
+    "source": "promotions/Countdown-to-Comfort.png",
+    "bytes": 176130
+  },
+  {
+    "category": "accommodation",
+    "slug": "merry-moments-getaway",
+    "title": "Merry Moments Getaway",
+    "url": "/media/offers/merry-moments-getaway.jpg",
+    "source": "promotions/Merry-Moments-Getway.png",
+    "bytes": 152410
+  },
+  {
+    "category": "spa",
+    "slug": "season-of-glow",
+    "title": "Season of Glow, Peace & Indulgence",
+    "url": "/media/offers/season-of-glow.jpg",
+    "source": "promotions/Season-Of-Glow-Peace-and-Indulgence.png",
+    "bytes": 192624
+  },
+  {
+    "category": "spa",
+    "slug": "lymphatic-drainage",
+    "title": "Lymphatic Drainage Massage",
+    "url": "/media/offers/lymphatic-drainage.jpg",
+    "source": "promotions/Lymphatic-Drainage-Massage.jpg",
+    "bytes": 79444
+  },
+  {
+    "category": "health-club",
+    "slug": "dive-into-warmth",
+    "title": "Dive Into Warmth",
+    "url": "/media/offers/dive-into-warmth.jpg",
+    "source": "promotions/Dive-into-warmth-768x768-1.jpg",
+    "bytes": 93547
+  },
+  {
+    "category": "health-club",
+    "slug": "kids-swimming",
+    "title": "Kids Swimming",
+    "url": "/media/offers/kids-swimming.jpg",
+    "source": "promotions/Kids-Swim-Ming_-768x768-1.png",
+    "bytes": 165695
+  },
+  {
+    "category": "health-club",
+    "slug": "fitness-monday",
+    "title": "Monday Fitness Classes",
+    "url": "/media/offers/fitness-monday.jpg",
+    "source": "gym/Monday-Fitness-classes.jpg",
+    "bytes": 119047
+  },
+  {
+    "category": "health-club",
+    "slug": "fitness-tuesday",
+    "title": "Tuesday Fitness Classes",
+    "url": "/media/offers/fitness-tuesday.jpg",
+    "source": "gym/Tuesday-Fitness-classes.jpg",
+    "bytes": 99037
+  },
+  {
+    "category": "health-club",
+    "slug": "fitness-wednesday",
+    "title": "Wednesday Fitness Classes",
+    "url": "/media/offers/fitness-wednesday.jpg",
+    "source": "gym/Wednesday-Fitness-classes.jpg",
+    "bytes": 100804
+  },
+  {
+    "category": "health-club",
+    "slug": "fitness-thursday",
+    "title": "Thursday Fitness Classes",
+    "url": "/media/offers/fitness-thursday.jpg",
+    "source": "gym/Thursday-Fitness-classes.jpg",
+    "bytes": 110330
+  },
+  {
+    "category": "health-club",
+    "slug": "fitness-saturday",
+    "title": "Saturday Fitness Classes",
+    "url": "/media/offers/fitness-saturday.jpg",
+    "source": "gym/Saturday-Fitness-classes.jpg",
+    "bytes": 92592
+  }
+]

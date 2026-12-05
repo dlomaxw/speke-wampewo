@@ -14,7 +14,7 @@ import { getDb } from '../src/db';
 import * as s from '../src/db/schema';
 import { DEFAULT_SETTINGS, DEFAULT_TEMPLATES, PIPELINES } from '../src/lib/constants';
 import {
-  AMENITIES, CONTENT_VERSION, CANCELLATION_POLICIES, DEPARTMENTS, DISTANCES, EXTRAS, FAQS,
+  AMENITIES, CONTENT_VERSION, PROMOTIONS, CANCELLATION_POLICIES, DEPARTMENTS, DISTANCES, EXTRAS, FAQS,
   GUIDES, OFFERS, PAGES, PROPERTY, REDIRECTS, ROOM_TYPES, SOURCE, TAXES,
   VIRTUAL_TOURS,
 } from './seed-content';
@@ -301,6 +301,18 @@ async function main() {
     });
   }
 
+  // Current promotions. Published: the artwork carries its own dates, prices
+  // and booking number, so there is nothing unresolved to withhold.
+  for (const [i, o] of PROMOTIONS.entries()) {
+    await upsert(db, s.offers as never, s.offers.id as never, `promo_${o.slug}`, {
+      slug: o.slug, title: o.title, category: o.category,
+      summary: null, description: null, inclusions: [] as never,
+      image: o.image, departmentKey: o.departmentKey,
+      published: true, verification: 'verified',
+      sortOrder: 100 + i, updatedAt: new Date(),
+    });
+  }
+
   for (const [i, o] of OFFERS.entries()) {
     await upsert(db, s.offers as never, s.offers.id as never, `offer_${o.slug}`, {
       slug: o.slug, title: o.title, category: o.category, summary: o.summary,
@@ -309,7 +321,7 @@ async function main() {
       verification: o.verification, sortOrder: i, updatedAt: new Date(),
     });
   }
-  console.log(`  ${DISTANCES.length} distances, ${FAQS.length} FAQs, ${PAGES.length} pages, ${GUIDES.length} guides, ${OFFERS.length} offers`);
+  console.log(`  ${DISTANCES.length} distances, ${FAQS.length} FAQs, ${PAGES.length} pages, ${GUIDES.length} guides, ${OFFERS.length + PROMOTIONS.length} offers`);
 
   /* ── Gallery ───────────────────────────────────────────────────────────── */
   const galleryEntries = media.filter((m) => m.group.startsWith('gallery-') || m.group === 'facilities');

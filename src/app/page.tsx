@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import HomeBookingSearchBar from '@/components/HomeBookingSearchBar';
-import { getApartments, getBookingOptions } from '@/lib/site-data';
+import { getApartments, getBookingOptions, getPromotions } from '@/lib/site-data';
 import { Icon, type IconKey } from '@/components/Icons';
 import { buildBookingUrl } from '@/lib/swiftbook';
 import CardSlider from '@/components/CardSlider';
@@ -28,6 +28,7 @@ export default async function HomePage() {
   // homepage ended up quoting rates the booking engine had moved past.
   const apartments = await getApartments();
   const bookingOptions = await getBookingOptions();
+  const promotions = await getPromotions();
 
   const facilities = [
     {
@@ -326,7 +327,7 @@ export default async function HomePage() {
       </section>
 
       {/* Official Offers & Event Flyers Showcase */}
-      <OffersShowcase />
+      <OffersShowcase offers={promotions} />
 
       {/* Location & Neighborhood Section */}
       <section id="location" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
