@@ -35,6 +35,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: '/admin/content', label: 'Content', allowed: can(user.role, 'content.view') },
     { href: '/admin/crm', label: 'Enquiries', allowed: can(user.role, 'crm.view') },
     { href: '/admin/users', label: 'Users', allowed: can(user.role, 'users.manage') },
+    { href: '/admin/audit', label: 'Audit', allowed: can(user.role, 'audit.view') },
+    { href: '/admin/settings', label: 'Settings', allowed: can(user.role, 'settings.manage') },
   ].filter((item) => item.allowed);
 
   return (

@@ -5,6 +5,7 @@ import './globals.css';
 import LoadingScreen from '@/components/LoadingScreen';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import GuestChatSlot from '@/components/GuestChatSlot';
+import SiteNotices from '@/components/SiteNotices';
 
 const serif = Playfair_Display({
   subsets: ['latin'],
@@ -42,6 +43,12 @@ export default function RootLayout({
         {/* Rendered by script and self-dismissing, so it can never leave the
             page behind a blank overlay. */}
         <LoadingScreen />
+
+        {/* Guest-facing only: the staff portal shows its own environment chip. */}
+        <GuestChatSlot>
+          <SiteNotices />
+        </GuestChatSlot>
+
         {children}
 
         {/* Guest-facing only - GuestChatSlot keeps it off the staff area. */}

@@ -22,6 +22,22 @@ export function getProvider(key?: string): PaymentProvider {
   return p;
 }
 
+/**
+ * Which providers exist and which actually have credentials.
+ *
+ * The settings screen offers only these, so nobody can select a provider that
+ * is named in the settings type but has no adapter behind it, and it can warn
+ * before payments are switched on against a provider with no keys.
+ */
+export function providerStatus() {
+  return Object.values(REGISTRY).map((p) => ({
+    key: p.key,
+    displayName: p.displayName,
+    configured: p.isConfigured(),
+    supportedMethods: p.supportedMethods as string[],
+  }));
+}
+
 export async function activeProvider(): Promise<PaymentProvider> {
   const s = await getSettings();
   const p = getProvider(s.paymentProvider);
