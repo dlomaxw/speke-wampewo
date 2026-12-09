@@ -18,10 +18,15 @@
  *                  +256 752 711 704"        — festive accommodation sheet
  *   La Cabana     "For Reservations. Call +256 702 711 152"
  *                                            — Christmas Eve sheet
- *   Calabash      "0702 711 087 / 0702 711 286"
- *                                            — festive spa sheet
+ *   Calabash      +256 702 711 056          — supplied by the property,
+ *                                            9 December 2026, replacing the
+ *                                            0702 711 087 on its festive
+ *                                            artwork. The 0702 711 286 second
+ *                                            line from that artwork is kept
+ *                                            as the alternate.
  *   Health Club   +256 702 711 056          — supplied by the property,
- *                                            9 December 2026
+ *                                            9 December 2026. Calabash and the
+ *                                            health club share this desk.
  *
  * The property's website still publishes +256 200 555 000 without saying which
  * desk answers it. That one is not used here.
@@ -63,8 +68,8 @@ export const CONTACTS = {
   },
   spa: {
     label: 'Calabash Spa and Salon',
-    phone: '+256 702 711 087',
-    e164: '256702711087',
+    phone: '+256 702 711 056',
+    e164: '256702711056',
     alternate: '+256 702 711 286',
     email: 'calabash@spekeapartments.com',
   },

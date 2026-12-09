@@ -330,10 +330,10 @@ export default function ContactPage() {
                   <div className="text-ink-muted mt-0.5">Spa therapies and salon appointments</div>
                   <div className="mt-2 space-y-1">
                     <a
-                      href="tel:+256702711087"
+                      href="tel:+256702711056"
                       className="text-brand-bronze-ink block hover:underline font-mono"
                     >
-                      📞 +256 702 711 087
+                      📞 +256 702 711 056
                     </a>
                     <a
                       href="mailto:calabash@spekeapartments.com"

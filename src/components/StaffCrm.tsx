@@ -471,12 +471,12 @@ function StaffPortalContent() {
                 </div>
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://wa.me/256702711087"
+                    href="https://wa.me/256702711056"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-emerald-700 hover:bg-emerald-600 text-ink-on-scrim text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5"
                   >
-                    <span>💬</span> Spa Desk WhatsApp (+256 702 711 087)
+                    <span>💬</span> Spa Desk WhatsApp (+256 702 711 056)
                   </a>
                   <Link
                     href="/facilities/spa"

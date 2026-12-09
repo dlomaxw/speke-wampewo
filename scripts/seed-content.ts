@@ -30,7 +30,7 @@
  * production. Retire this once the dashboard can edit content: from then on
  * the database is authoritative and re-seeding would overwrite real edits.
  */
-export const CONTENT_VERSION = '2026-12-09.1';
+export const CONTENT_VERSION = '2026-12-09.2';
 
 export const SOURCE = 'https://www.spekeapartments.com/wampewo/ (captured 2026-09-13)';
 
@@ -118,16 +118,16 @@ export const DEPARTMENTS = [
     key: 'spa',
     name: 'Calabash Spa and Salon',
     description: 'Spa treatments, salon appointments and the Turkish hammam.',
-    phone: '+256 702 711 087',
-    phoneE164: '+256702711087',
+    phone: '+256 702 711 056',
+    phoneE164: '+256702711056',
     email: 'calabash@spekeapartments.com',
-    whatsappE164: '+256702711087',
+    whatsappE164: '+256702711056',
     whatsappEnabled: true,
     hours: null,
     sortOrder: 4,
     /**
-     * Corrected 5 Dec 2026 from Calabash's own festive artwork, which gives
-     * "0702 711 087 / 0702 711 286". The second line is the alternate.
+     * Supplied by the property, 9 December 2026, replacing the 0702 711 087 on
+     * Calabash's festive artwork. The same desk answers for the health club.
      */
     verification: 'verified',
   },
@@ -602,11 +602,6 @@ export const EXTRAS = [
     code: 'AIRPORT-DEPARTURE', name: 'Airport transfer — departure',
     description: 'Private transfer from the property to Entebbe International Airport.',
     priceMinor: 5000, pricingMode: 'per_stay', departmentKey: 'reservations',
-  },
-  {
-    code: 'BREAKFAST', name: 'Daily breakfast',
-    description: 'Breakfast at La Cabana for each guest, each morning.',
-    priceMinor: 1500, pricingMode: 'per_person_night', departmentKey: 'dining',
   },
   {
     code: 'AIRPORT-MEET', name: 'Meet and greet',

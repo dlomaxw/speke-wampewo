@@ -306,7 +306,7 @@ export default function SpaBookingPage() {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+256 702 711 087"
+                      placeholder="+256 702 711 056"
                       className="w-full bg-surface-page border border-hairline rounded px-3 py-2 text-ink-primary focus:outline-none focus:border-brand-antique"
                     />
                   </div>
@@ -376,7 +376,7 @@ export default function SpaBookingPage() {
 
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/256702711087?text=Hello%20Calabash%20Spa,%20I%20would%20like%20to%20book%20the%20${encodeURIComponent(selectedTreatment.name)}%20on%20${date}%20at%20${encodeURIComponent(timeSlot)}.`}
+                  href={`https://wa.me/256702711056?text=Hello%20Calabash%20Spa,%20I%20would%20like%20to%20book%20the%20${encodeURIComponent(selectedTreatment.name)}%20on%20${date}%20at%20${encodeURIComponent(timeSlot)}.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-700 hover:bg-emerald-600 text-ink-on-scrim font-bold text-xs uppercase tracking-wider py-2.5 rounded text-center block transition-all shadow"

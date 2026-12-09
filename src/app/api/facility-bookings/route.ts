@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       title = 'La Cabana Table Reservation';
     } else if (facilityType === 'spa') {
       departmentKey = 'spa';
-      deskPhone = '+256702711087';
+      deskPhone = '+256702711056';
       title = 'Calabash Spa & Hammam Appointment';
     } else if (facilityType === 'pool') {
       departmentKey = 'front_office';

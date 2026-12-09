@@ -9,7 +9,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import bcrypt from 'bcryptjs';
-import { eq, sql } from 'drizzle-orm';
+import { eq, notInArray, sql } from 'drizzle-orm';
 import { getDb } from '../src/db';
 import * as s from '../src/db/schema';
 import { DEFAULT_SETTINGS, DEFAULT_TEMPLATES, PIPELINES } from '../src/lib/constants';
@@ -162,6 +162,26 @@ async function main() {
     });
   }
   console.log(`  ${CANCELLATION_POLICIES.length} cancellation policies, ${TAXES.length} taxes, ${EXTRAS.length} extras (all inactive pending confirmation)`);
+
+  /**
+   * Extras the property has stopped selling.
+   *
+   * upsert() only inserts and updates, so dropping an extra from EXTRAS
+   * would otherwise leave it in the database for ever — which is how the
+   * paid "Daily breakfast" survived breakfast becoming complimentary.
+   *
+   * Safe to delete: booking_extras.extra_id carries no foreign key and each
+   * booking row keeps its own copy of the name and the price it was sold at,
+   * so past bookings are unaffected.
+   */
+  const keepExtraIds = EXTRAS.map((e) => `extra_${e.code}`);
+  const removedExtras = await db
+    .delete(s.extras)
+    .where(notInArray(s.extras.id, keepExtraIds))
+    .returning({ code: s.extras.code });
+  if (removedExtras.length > 0) {
+    console.log(`  removed ${removedExtras.length} retired extra(s): ${removedExtras.map((e) => e.code).join(", ")}`);
+  }
 
   /* ── Room types, images, amenities, units, rate plans ──────────────────── */
   const flexId = 'cxl_FLEX';

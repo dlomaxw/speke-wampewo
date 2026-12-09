@@ -82,15 +82,16 @@ neither may be right:
 > Currently shown: **+256 702 711 009**.
 > **We need:** the correct number and an email address if the restaurant has one.
 
-### 9 · Spa contact details
+### 9 · Spa contact details — ANSWERED 9 December 2026
 
-> Currently shown: **+256 702 711 056** and **calabash@spekeapartments.com**.
-> **We need:** the correct number and email for Calabash Spa and Salon.
+> **ANSWERED 9 December 2026.** The property confirmed Calabash is on
+> **+256 702 711 056** — the same desk as the Health Club — replacing the
+> 0702 711 087 printed on its festive artwork. Every Calabash phone and
+> WhatsApp link now uses it; 711 087 is gone from the site.
 >
-> **9 December 2026 — resolved for the health club, not for Calabash.**
-> The property confirmed **+256 702 711 056 is the Health Club and Gym desk**,
-> for both WhatsApp and calls. It is wired there now. Calabash keeps
-> +256 702 711 087 from the festive spa artwork, which is still unconfirmed.
+> **Still open:** the artwork also printed a second line, **0702 711 286**,
+> kept as the alternate. It came from the same source as the number you have
+> just replaced, so it may be out of date too. Confirm or drop it.
 
 ### 10 · Health Club contact — ANSWERED 9 December 2026
 
@@ -117,13 +118,13 @@ neither may be right:
 >
 > For reference, the four currently published are: +256 200 555 000,
 > +256 752 711 704, +256 702 711 009, +256 702 711 056.
-### 14 · Breakfast — RAISED 9 December 2026
+### 14 · Breakfast — ANSWERED 9 December 2026
 
-> The property confirmed breakfast is **complimentary**, and the apartment
-> pages now say so. The system still carries a sellable "Daily breakfast"
-> extra at **USD 15 per person per night**, which contradicts it.
-> **We need:** whether that extra should be removed, or kept for day guests
-> and rates that exclude breakfast.
+> Breakfast is **complimentary**. The apartment pages say so, both rate plans
+> carry `includesBreakfast: true`, and the paid "Daily breakfast" extra
+> (USD 15 per person per night) has been deleted at the property's
+> instruction. Past bookings are unaffected: each keeps its own record of
+> what it was sold and what it paid.
 
 ### 16 · Promotions from each department
 
