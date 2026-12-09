@@ -37,7 +37,7 @@ const TABS: { key: string; name: string; desk: ContactKey }[] = [
   { key: 'accommodation', name: 'Accommodation', desk: 'reservations' },
   { key: 'dining', name: 'La Cabana', desk: 'dining' },
   { key: 'spa', name: 'Spa & Salon', desk: 'spa' },
-  { key: 'health-club', name: 'Health Club', desk: 'reservations' },
+  { key: 'health-club', name: 'Health Club', desk: 'healthClub' },
   { key: 'events', name: 'Celebrations', desk: 'dining' },
 ];
 

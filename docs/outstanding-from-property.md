@@ -87,11 +87,19 @@ neither may be right:
 > Currently shown: **+256 702 711 056** and **calabash@spekeapartments.com**.
 > **We need:** the correct number and email for Calabash Spa and Salon.
 >
-> **9 December 2026:** the property gave **+256 702 711 056** alongside the
-> Health Club & Gym page, but has not said whether that desk is the health
-> club, Calabash, a combined wellness desk, or the switchboard. Until that is
-> settled the number is not wired to any button, because a wrong assignment
-> sends guests to the wrong department.
+> **9 December 2026 — resolved for the health club, not for Calabash.**
+> The property confirmed **+256 702 711 056 is the Health Club and Gym desk**,
+> for both WhatsApp and calls. It is wired there now. Calabash keeps
+> +256 702 711 087 from the festive spa artwork, which is still unconfirmed.
+
+### 10 · Health Club contact — ANSWERED 9 December 2026
+
+> **+256 702 711 056**, supplied by the property. The health club was the one
+> department with no published number: its WhatsApp button and booking
+> enquiries both reached the front office (+256 752 711 704) by default.
+> Both now reach the health club.
+>
+> **Still open:** an email address for the health club, and its opening hours.
 
 ### 11 · Check-in and check-out times — ANSWERED 9 December 2026
 

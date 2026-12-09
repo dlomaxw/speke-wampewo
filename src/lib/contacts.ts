@@ -20,9 +20,11 @@
  *                                            — Christmas Eve sheet
  *   Calabash      "0702 711 087 / 0702 711 286"
  *                                            — festive spa sheet
+ *   Health Club   +256 702 711 056          — supplied by the property,
+ *                                            9 December 2026
  *
- * The property's website still publishes +256 200 555 000 and +256 702 711 056
- * without saying which desk answers either. Those are not used here.
+ * The property's website still publishes +256 200 555 000 without saying which
+ * desk answers it. That one is not used here.
  */
 
 export interface Contact {
@@ -54,6 +56,11 @@ export const CONTACTS = {
     phone: '+256 702 711 152',
     e164: '256702711152',
   },
+  healthClub: {
+    label: 'Health Club and Gym',
+    phone: '+256 702 711 056',
+    e164: '256702711056',
+  },
   spa: {
     label: 'Calabash Spa and Salon',
     phone: '+256 702 711 087',
@@ -82,6 +89,7 @@ export const CHAT = {
   availability: 'Hello Speke Apartments Wampewo, I would like to check availability.',
   dining: 'Hello La Cabana at Speke Apartments Wampewo, I would like to make a restaurant enquiry.',
   spa: 'Hello Calabash Spa and Salon, I would like to enquire about an appointment.',
+  healthClub: 'Hello Health Club at Speke Apartments Wampewo, I would like to enquire about a pass or membership.',
   room: (name: string) =>
     `Hello Speke Apartments Wampewo, I am interested in the ${name}. Could you help me with availability and rates?`,
 } as const;

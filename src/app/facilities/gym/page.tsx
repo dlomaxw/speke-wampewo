@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { GYM_PASSES, GYM_TIME_SLOTS } from '@/lib/facilities';
+import { CONTACTS, telHref, whatsappHref } from '@/lib/contacts';
 
 export default function GymBookingPage() {
   const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
@@ -358,12 +359,21 @@ export default function GymBookingPage() {
 
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/256752711704?text=Hello%20Health%20Club,%20I%20would%20like%20to%20get%20the%20${encodeURIComponent(selectedPass.name)}%20for%20${date}.`}
+                  href={whatsappHref(
+                    'healthClub',
+                    `Hello Health Club at Speke Apartments Wampewo, I would like to get the ${selectedPass.name} for ${date}.`,
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-700 hover:bg-emerald-600 text-ink-on-scrim font-bold text-xs uppercase tracking-wider py-2.5 rounded text-center block transition-all shadow"
                 >
                   💬 WhatsApp Health Club Desk
+                </a>
+                <a
+                  href={telHref('healthClub')}
+                  className="mt-2 w-full border border-hairline hover:border-brand-antique text-ink-primary font-semibold text-xs uppercase tracking-wider py-2.5 rounded text-center block transition-colors"
+                >
+                  Call {CONTACTS.healthClub.phone}
                 </a>
               </div>
             </div>

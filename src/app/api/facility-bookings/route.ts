@@ -64,8 +64,8 @@ export async function POST(req: Request) {
       deskPhone = '+256702711009';
       title = 'Heated Swimming Pool Day Pass';
     } else if (facilityType === 'gym') {
-      departmentKey = 'front_office';
-      deskPhone = '+256752711704';
+      departmentKey = 'gym';
+      deskPhone = '+256702711056';
       title = 'Health Club & Gym Pass';
     }
 

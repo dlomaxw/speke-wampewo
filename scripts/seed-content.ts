@@ -135,15 +135,15 @@ export const DEPARTMENTS = [
     key: 'gym',
     name: 'Health Club',
     description: 'Gym membership, fitness classes and the swimming pool.',
-    phone: null,
-    phoneE164: null,
+    phone: '+256 702 711 056',
+    phoneE164: '256702711056',
     email: null,
-    whatsappE164: null,
-    whatsappEnabled: false,
+    whatsappE164: '256702711056',
+    whatsappEnabled: true,
     hours: null,
     sortOrder: 5,
-    // No dedicated contact published for the health club.
-    verification: 'missing',
+    // Supplied by the property, 9 December 2026.
+    verification: 'verified',
   },
   {
     key: 'sales',
