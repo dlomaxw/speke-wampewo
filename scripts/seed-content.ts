@@ -30,7 +30,7 @@
  * production. Retire this once the dashboard can edit content: from then on
  * the database is authoritative and re-seeding would overwrite real edits.
  */
-export const CONTENT_VERSION = '2026-12-05.4';
+export const CONTENT_VERSION = '2026-12-09.1';
 
 export const SOURCE = 'https://www.spekeapartments.com/wampewo/ (captured 2026-09-13)';
 
@@ -370,9 +370,9 @@ export const ROOM_TYPES = [
     slug: 'penthouse-apartment',
     name: 'Penthouse Apartment',
     bedrooms: 3,
-    maxAdults: 5,
+    maxAdults: 6,
     maxChildren: 0,
-    maxOccupancy: 5,
+    maxOccupancy: 6,
     rackPriceMinor: 54000,
     fromPriceMinor: 37800,
     swiftbookRoomId: '158612',

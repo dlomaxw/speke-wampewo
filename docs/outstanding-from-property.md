@@ -2,12 +2,13 @@
 
 In reply to **"suggestions for own website Speke Apartments Wampewo"**.
 
-Of the seventeen points, **ten are done**. The remaining **seven** all ask us to
-replace something with details that have not been supplied and are published
-nowhere we can check. We will not invent a phone number, a rate or a check-in
-time, so each is listed below with exactly what we need.
+Of the seventeen points, **eleven are done** — check-in and check-out times were
+supplied on 9 December. The remaining **six** all ask us to replace something with
+details that have not been supplied and are published nowhere we can check. We will
+not invent a phone number, a rate or a check-in time, so each is listed below with
+exactly what we need. Two further questions have come up since (**9** and **14**).
 
-**Last updated:** 5 December 2026
+**Last updated:** 9 December 2026
 
 ---
 
@@ -85,11 +86,20 @@ neither may be right:
 
 > Currently shown: **+256 702 711 056** and **calabash@spekeapartments.com**.
 > **We need:** the correct number and email for Calabash Spa and Salon.
+>
+> **9 December 2026:** the property gave **+256 702 711 056** alongside the
+> Health Club & Gym page, but has not said whether that desk is the health
+> club, Calabash, a combined wellness desk, or the switchboard. Until that is
+> settled the number is not wired to any button, because a wrong assignment
+> sends guests to the wrong department.
 
-### 11 · Check-in and check-out times
+### 11 · Check-in and check-out times — ANSWERED 9 December 2026
 
-> Published nowhere on your site. **We need:** both times, plus your early
-> check-in and late check-out policy if there is one.
+> **Check-in from 14:00, check-out by 12:00** (Africa/Kampala), supplied by the
+> property. Now shown on every apartment page and in the booking calculator.
+>
+> **Still open:** the early check-in and late check-out policy, if there is one.
+
 
 ### 13 · Main contact details
 
@@ -99,6 +109,13 @@ neither may be right:
 >
 > For reference, the four currently published are: +256 200 555 000,
 > +256 752 711 704, +256 702 711 009, +256 702 711 056.
+### 14 · Breakfast — RAISED 9 December 2026
+
+> The property confirmed breakfast is **complimentary**, and the apartment
+> pages now say so. The system still carries a sellable "Daily breakfast"
+> extra at **USD 15 per person per night**, which contradicts it.
+> **We need:** whether that extra should be removed, or kept for day guests
+> and rates that exclude breakfast.
 
 ### 16 · Promotions from each department
 

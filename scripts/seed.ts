@@ -249,7 +249,7 @@ async function main() {
       roomTypeId: id, code: `${rt.slug}-STD`, name: 'Standard nightly rate',
       description: 'Flexible nightly rate with free cancellation up to 48 hours before arrival.',
       currency: 'USD', baseRateMinor: rt.fromPriceMinor,
-      minStay: 1, maxStay: null, includesBreakfast: false,
+      minStay: 1, maxStay: null, includesBreakfast: true,
       cancellationPolicyId: flexId, depositPercent: 30,
       extraAdultMinor: 0, extraChildMinor: 0,
       active: true, verification: 'unverified', sortOrder: 1, updatedAt: new Date(),
@@ -261,7 +261,7 @@ async function main() {
       currency: 'USD',
       // Specimen 15% reduction so long-stay logic is exercised. Not a real rate.
       baseRateMinor: Math.round(rt.fromPriceMinor * 0.85),
-      minStay: 7, maxStay: null, includesBreakfast: false,
+      minStay: 7, maxStay: null, includesBreakfast: true,
       cancellationPolicyId: longStayId, depositPercent: 30,
       extraAdultMinor: 0, extraChildMinor: 0,
       active: true, verification: 'unverified', sortOrder: 2, updatedAt: new Date(),

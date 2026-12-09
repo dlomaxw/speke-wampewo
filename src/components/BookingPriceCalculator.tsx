@@ -124,7 +124,7 @@ export default function BookingPriceCalculator({
         {/* Check-out */}
         <div>
           <label className="block font-semibold text-ink-secondary mb-1">
-            Check-out Date <span className="text-ink-muted font-normal">(by 11:00)</span>
+            Check-out Date <span className="text-ink-muted font-normal">(by 12:00)</span>
           </label>
           <input
             type="date"

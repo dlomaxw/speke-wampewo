@@ -184,9 +184,9 @@ export default async function ApartmentPage({ params }: Props) {
             {/* Policies */}
             <section className="border-t border-hairline pt-8 text-xs text-ink-muted space-y-2">
               <h4 className="text-sm font-semibold text-ink-primary">Residence Policies & Inclusions</h4>
-              <p>• Check-in time from 14:00 | Check-out by 11:00 (Africa/Kampala)</p>
+              <p>• Check-in time from 14:00 | Check-out by 12:00 (Africa/Kampala)</p>
               <p>• Rates are quoted in USD and include 18% Value Added Tax (VAT).</p>
-              <p>• Complimentary access to Heated Pool, Gym Club, and Turkish Hammam.</p>
+              <p>• Complimentary breakfast, and access to the Heated Swimming Pool, Gym Club, Steam Room and Sauna.</p>
             </section>
           </div>
 
