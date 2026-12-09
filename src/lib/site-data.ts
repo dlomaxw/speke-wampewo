@@ -4,7 +4,7 @@ import { and, asc, eq } from 'drizzle-orm';
 import { getDb } from '@/db';
 import {
   amenities, departments, distances, faqs, offers, property,
-  roomTypeAmenities, roomTypeImages, roomTypes,
+  roomTypeAmenities, roomTypeImages, roomTypes, testimonials,
 } from '@/db/schema';
 import { getSettings } from './settings';
 import { gate, gateOne } from './verification';
@@ -254,4 +254,32 @@ export const getPromotions = cache(async () => {
       image: o.image as string,
       departmentKey: o.departmentKey ?? 'reservations',
     }));
+});
+
+/**
+ * Published guest reviews.
+ *
+ * Every row carries a name and a link to where it was published, so nothing
+ * here can be an unattributable quote we wrote ourselves. Verification gating
+ * applies as it does to everything else: an unchecked review does not reach a
+ * guest in production.
+ */
+export const getTestimonials = cache(async () => {
+  const db = await getDb();
+  const settings = await getSettings();
+  const rows = await db
+    .select()
+    .from(testimonials)
+    .where(eq(testimonials.published, true))
+    .orderBy(asc(testimonials.sortOrder));
+
+  return gate(rows, settings.enforceVerifiedContent).map((t) => ({
+    id: t.id,
+    guestName: t.guestName,
+    quote: t.quote,
+    rating: t.rating,
+    stayDate: t.stayDate ? String(t.stayDate) : null,
+    sourcePlatform: t.sourcePlatform,
+    sourceUrl: t.sourceUrl,
+  }));
 });

@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import HomeBookingSearchBar from '@/components/HomeBookingSearchBar';
-import { getApartments, getBookingOptions, getPromotions } from '@/lib/site-data';
+import { getApartments, getBookingOptions, getPromotions, getTestimonials } from '@/lib/site-data';
+import { REVIEW_SOURCES } from '@/lib/reviews';
 import { Icon, type IconKey } from '@/components/Icons';
 import { buildBookingUrl } from '@/lib/swiftbook';
 import CardSlider from '@/components/CardSlider';
 import SiteHeader from '@/components/SiteHeader';
 import SectionHeading from '@/components/SectionHeading';
+import GuestReviews from '@/components/GuestReviews';
 import HeroVideo from '@/components/HeroVideo';
 import { SLIDER_CARD, SLIDER_CARD_2, SLIDER_CARD_4 } from '@/lib/slider';
 import OffersShowcase from '@/components/OffersShowcase';
@@ -29,6 +31,7 @@ export default async function HomePage() {
   const apartments = await getApartments();
   const bookingOptions = await getBookingOptions();
   const promotions = await getPromotions();
+  const reviews = await getTestimonials();
 
   const facilities = [
     {
@@ -415,52 +418,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Direct Contact & Enquiry Section */}
-      <section id="reviews" className="py-20 bg-surface-page border-y border-hairline/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading title="What guests say" subtitle="Reviews are published, not collected here" />
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
-              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">
-                <Icon name="tripadvisor" size="1.15em" />
-                Tripadvisor
-              </span>
-              <h3 className="font-serif text-xl text-ink-primary">Speke Apartments Wampewo</h3>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                The apartments have their own Tripadvisor page. Ratings and guest reviews are
-                shown there, by Tripadvisor, rather than reproduced here.
-              </p>
-              <a
-                href={TRIPADVISOR_APARTMENTS}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto self-start text-xs font-semibold text-brand-bronze-ink border-b border-brand-antique pb-0.5"
-              >
-                Read the reviews on Tripadvisor
-              </a>
-            </article>
-            <article className="rounded-md border border-hairline bg-surface-raised p-6 flex flex-col gap-3">
-              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-brand-bronze-ink">
-                <Icon name="tripadvisor" size="1.15em" />
-                Tripadvisor
-              </span>
-              <h3 className="font-serif text-xl text-ink-primary">La Cabana Restaurant</h3>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                The restaurant at Speke Apartments Wampewo has its own Tripadvisor page. Ratings and
-                reviews are shown there, by Tripadvisor, rather than reproduced here.
-              </p>
-              <a
-                href={TRIPADVISOR_LA_CABANA}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto self-start text-xs font-semibold text-brand-bronze-ink border-b border-brand-antique pb-0.5"
-              >
-                Read the reviews on Tripadvisor
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
+      {/* Guest reviews, from the testimonials table. The two static cards
+          that stood here told guests reviews existed somewhere else; these
+          are the reviews, each one attributed and linked back. */}
+      <GuestReviews reviews={reviews} sources={REVIEW_SOURCES} readOn="9 December 2026" />
 
       <section id="contact" className="py-20 bg-surface-page border-t border-hairline">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">

@@ -15,7 +15,7 @@ import * as s from '../src/db/schema';
 import { DEFAULT_SETTINGS, DEFAULT_TEMPLATES, PIPELINES } from '../src/lib/constants';
 import {
   AMENITIES, CONTENT_VERSION, PROMOTIONS, CANCELLATION_POLICIES, DEPARTMENTS, DISTANCES, EXTRAS, FAQS,
-  GUIDES, OFFERS, PAGES, PROPERTY, REDIRECTS, ROOM_TYPES, SOURCE, TAXES,
+  GUIDES, OFFERS, PAGES, PROPERTY, REDIRECTS, ROOM_TYPES, SOURCE, TAXES, TESTIMONIALS,
   VIRTUAL_TOURS,
 } from './seed-content';
 
@@ -182,6 +182,29 @@ async function main() {
   if (removedExtras.length > 0) {
     console.log(`  removed ${removedExtras.length} retired extra(s): ${removedExtras.map((e) => e.code).join(", ")}`);
   }
+
+
+  /**
+   * Guest reviews.
+   *
+   * Published straight away because each one is attributable: a real name, a
+   * rating, the month it was posted and a link to the listing it came from.
+   * The schema makes an unsourced quote impossible, which is the point.
+   */
+  for (const [i, t] of TESTIMONIALS.entries()) {
+    await upsert(
+      db,
+      s.testimonials as never,
+      s.testimonials.id as never,
+      `test_${t.sourcePlatform.toLowerCase()}_${t.guestName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}_${t.stayDate}`,
+      {
+        guestName: t.guestName, quote: t.quote, rating: t.rating,
+        stayDate: t.stayDate, sourcePlatform: t.sourcePlatform, sourceUrl: t.sourceUrl,
+        published: true, verification: 'verified', sortOrder: i,
+      },
+    );
+  }
+  console.log(`  ${TESTIMONIALS.length} guest reviews`);
 
   /* ── Room types, images, amenities, units, rate plans ──────────────────── */
   const flexId = 'cxl_FLEX';

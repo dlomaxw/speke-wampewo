@@ -1004,3 +1004,71 @@ export const GUIDES = [
   ...g, summary: '', body: '', image: null,
   published: false, verification: 'missing' as const,
 }));
+
+/* ─────────────────────────── Guest reviews ──────────────────────────── */
+
+/**
+ * Guest reviews, transcribed from the property’s Tripadvisor listings.
+ *
+ * These are the reviews the property supplied on 9 December 2026 — the ones
+ * visible on the listing pages at that moment, not all 549 of them. Nothing
+ * here is written by us: every quote is a real guest’s words, carries their
+ * name and the month they posted, and links to the listing it came from.
+ *
+ * Where Tripadvisor itself truncated a review with "Read more", the quote
+ * ends in an ellipsis and the link is the only place to read the rest. We do
+ * not complete somebody else’s sentence.
+ *
+ * Staff can add, edit and unpublish these in the dashboard under Content →
+ * Testimonials, which requires a name and a source link for every one.
+ */
+export const TESTIMONIALS = [
+  {
+    guestName: 'Eric B',
+    quote: 'The service is good 👍 and food Delicious especially the vegie samosas. Thanks to Mr okocho and Jamal the best chefs and service',
+    rating: 5,
+    stayDate: '2026-12-01',
+    sourcePlatform: 'Tripadvisor',
+    sourceUrl: 'https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html',
+  },
+  {
+    guestName: 'Jose G',
+    quote: 'Great people and great place, thanks Mohamad and all the team.',
+    rating: 5,
+    stayDate: '2026-11-01',
+    sourcePlatform: 'Tripadvisor',
+    sourceUrl: 'https://www.tripadvisor.com/Hotel_Review-g293841-d12204340-Reviews-Speke_Apartments_Wampewo-Kampala_Central_Region.html',
+  },
+  {
+    guestName: 'Reuben M',
+    quote: 'The hotel offers excellent hospitality, quality services and a welcoming atmosphere. The staff are attentive, the facilities are we…',
+    rating: 5,
+    stayDate: '2026-11-01',
+    sourcePlatform: 'Tripadvisor',
+    sourceUrl: 'https://www.tripadvisor.com/Hotel_Review-g293841-d12204340-Reviews-Speke_Apartments_Wampewo-Kampala_Central_Region.html',
+  },
+  {
+    guestName: 'martinaculiberg',
+    quote: 'Visited with friends and ordered from their Indian menu—everything we had was truly delicious and full of flavor. Beyond the great food, the ambiance is super wel…',
+    rating: 5,
+    stayDate: '2026-11-01',
+    sourcePlatform: 'Tripadvisor',
+    sourceUrl: 'https://www.tripadvisor.com/Restaurant_Review-g293841-d12861832-Reviews-La_Cabana_Restaurant-Kampala_Central_Region.html',
+  },
+  {
+    guestName: 'Nakawoya',
+    quote: 'Loved everything thank you room was great and everything but the WiFi was so slow and I think you can add Netflix thank you',
+    rating: 5,
+    stayDate: '2026-10-01',
+    sourcePlatform: 'Tripadvisor',
+    sourceUrl: 'https://www.tripadvisor.com/Hotel_Review-g293841-d12204340-Reviews-Speke_Apartments_Wampewo-Kampala_Central_Region.html',
+  },
+  {
+    guestName: 'Jeremiah C',
+    quote: 'Speke apartments has all the amenities and services you would expect of a major hotel in a capital city. The single bed apartment…',
+    rating: 5,
+    stayDate: '2026-08-01',
+    sourcePlatform: 'Tripadvisor',
+    sourceUrl: 'https://www.tripadvisor.com/Hotel_Review-g293841-d12204340-Reviews-Speke_Apartments_Wampewo-Kampala_Central_Region.html',
+  },
+] as const;
